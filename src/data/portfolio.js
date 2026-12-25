@@ -9,13 +9,13 @@ export const portfolioData = {
     name: "Yashwantha B U",
     monogram: "YBU",
     rolePrimary: "Developer & Hacker",
-    roleSecondary: "Media & Visual Creator",
+    roleSecondary: "Professional Video Editor",
     tagline:
-      "I am a Developer and hacker — building practical AI, computer vision, and full-stack web tools for the public, while capturing stories behind the lens at Sturdydo.",
+      "I am a Developer, Hacker, and Professional Video Editor — building practical AI, computer vision, and full-stack web tools for the public, while crafting high-impact video edits and visual stories at Sturdydo.",
     extendedBio: [
-      "First-year Computer Science & Engineering (CSE) undergraduate at Sapthagiri NPS University, Bengaluru, driven by curiosity at the intersection of applied machine learning, web engineering, and creative media.",
+      "First-year Computer Science & Engineering (CSE) undergraduate at Sapthagiri NPS University, Bengaluru, combining software engineering with creative production as a Professional Video Editor.",
       "On GitHub, I ship end-to-end projects built for real people — from a 101-crop plant leaf disease analyzer powered by OpenCV & FastAPI to ML-driven games in Python & C and NLP grievance classifiers with scikit-learn.",
-      "Outside code editors, I am part of the Media Team at the Sturdydo student community, producing photography, video edits, and on-ground coverage for Bengaluru hackathons like Build Bengaluru 2.0."
+      "As a Professional Video Editor and Media Team member at the Sturdydo student community, I edit reels, aftermovies, and event coverage alongside photography for Bengaluru hackathons like Build Bengaluru 2.0."
     ],
     location: "Bengaluru, Karnataka, India",
     university: "Sapthagiri NPS University",
@@ -54,12 +54,12 @@ export const portfolioData = {
       ]
     },
     creator: {
-      badge: "STURDYDO MEDIA MODE",
-      headline: "Framing Bengaluru's student builder culture through video & photography.",
+      badge: "PRO VIDEO EDITOR & MEDIA MODE",
+      headline: "Professional video editing, post-production & event visuals for Bengaluru's builder culture.",
       highlights: [
-        "Media Team member at Sturdydo student community (sturdydo.in)",
-        "On-ground event photography & video editing at hackathons (Build Bengaluru 2.0)",
-        "Blending visual aesthetics into web interfaces and interactive apps"
+        "Professional Video Editor crafting engaging reels, event recaps & story-driven cuts",
+        "Media Team member at Sturdydo student community (sturdydo.in) covering Build Bengaluru 2.0",
+        "Pairing rhythmic pacing, color/visual direction, and photography with modern web design"
       ]
     }
   },
@@ -148,7 +148,7 @@ export const portfolioData = {
     },
     {
       group: "Creative & Media",
-      items: ["Video Editing", "Event Photography", "UI/Visual Direction", "Storytelling"]
+      items: ["Professional Video Editing", "Post-Production & Reels", "Event Photography", "Storytelling"]
     }
   ],
 
@@ -163,11 +163,11 @@ export const portfolioData = {
     },
     {
       period: "2026 — Present",
-      title: "Media Team — Video Editing & Photography",
+      title: "Professional Video Editor & Media Team",
       org: "Sturdydo Student Community (sturdydo.in)",
-      type: "Community & Creative",
+      type: "Video Editing & Media",
       description:
-        "Shooting event photography, capturing footage, and editing media reels for student tech communities and Bengaluru hackathons including Build Bengaluru 2.0."
+        "Working as a Professional Video Editor and media contributor — shooting footage, editing event reels and aftermovies, and covering Bengaluru hackathons including Build Bengaluru 2.0."
     },
     {
       period: "Dec 2026",

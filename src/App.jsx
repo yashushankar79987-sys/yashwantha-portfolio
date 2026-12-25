@@ -341,7 +341,7 @@ export default function App() {
                 onClick={() => setLens('creator')}
               >
                 <Camera size={16} />
-                <span>Sturdydo Media</span>
+                <span>Pro Video Editor</span>
               </button>
             </div>
 
@@ -509,7 +509,7 @@ export default function App() {
           <div className="bento-two">
             <div className="glass-panel">
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', marginBottom: 14 }}>
-                Developer, Student & Visual Storyteller
+                Developer, Hacker &amp; Professional Video Editor
               </h3>
               <div className="bio-paragraphs">
                 {portfolioData.identity.extendedBio.map((para, idx) => (

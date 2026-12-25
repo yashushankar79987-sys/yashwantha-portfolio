@@ -9,7 +9,7 @@ import OwnerLoginModal from './components/OwnerLoginModal'
 
 const STORAGE_CERT_KEY = 'yashwantha_portfolio_certs_v2'
 const STORAGE_TAGLINE_KEY = 'yashwantha_portfolio_tagline_v2'
-const OWNER_SESSION_KEY = 'yashwantha_owner_session_v1'
+const OWNER_SESSION_KEY = 'yashwantha_owner_session_v2'
 
 function detectInitialVersion() {
   if (typeof window === 'undefined') return 'laptop'
@@ -36,18 +36,17 @@ export default function App() {
   const [customizerOpen, setCustomizerOpen] = useState(false)
   const [cursor, setCursor] = useState({ x: 50, y: 20 })
   const [toast, setToast] = useState('')
-  const [copiedEmail, setCopiedEmail] = useState(false)
 
-  const [ownerEmail, setOwnerEmail] = useState(() => {
+  const [ownerSession, setOwnerSession] = useState(() => {
     try {
-      return sessionStorage.getItem(OWNER_SESSION_KEY) || ''
+      const raw = sessionStorage.getItem(OWNER_SESSION_KEY)
+      return raw ? JSON.parse(raw) : { email: '', hash: '' }
     } catch {
-      return ''
+      return { email: '', hash: '' }
     }
   })
 
-  const isOwner =
-    ownerEmail.toLowerCase() === portfolioData.owner.allowedEmail.toLowerCase()
+  const isOwner = ownerSession.hash === portfolioData.owner.allowedEmailHash
 
   const [tagline, setTagline] = useState(() => {
     try {
@@ -68,8 +67,12 @@ export default function App() {
 
   const [contactForm, setContactForm] = useState({
     name: '',
-    senderEmail: '',
+    email: '',
     message: ''
+  })
+  const [formState, setFormState] = useState({
+    status: 'idle', // 'idle' | 'submitting' | 'success' | 'error'
+    errorMessage: ''
   })
 
   useEffect(() => {
@@ -129,10 +132,11 @@ export default function App() {
     setCursor({ x, y })
   }
 
-  const handleOwnerLoginSuccess = (verifiedEmail) => {
-    setOwnerEmail(verifiedEmail)
+  const handleOwnerLoginSuccess = (verifiedEmail, emailHash) => {
+    const next = { email: verifiedEmail, hash: emailHash }
+    setOwnerSession(next)
     try {
-      sessionStorage.setItem(OWNER_SESSION_KEY, verifiedEmail)
+      sessionStorage.setItem(OWNER_SESSION_KEY, JSON.stringify(next))
     } catch {
       // Ignore storage restrictions
     }
@@ -142,7 +146,7 @@ export default function App() {
   }
 
   const handleOwnerLogout = () => {
-    setOwnerEmail('')
+    setOwnerSession({ email: '', hash: '' })
     try {
       sessionStorage.removeItem(OWNER_SESSION_KEY)
     } catch {
@@ -194,34 +198,45 @@ export default function App() {
     return portfolioData.projects.filter((p) => p.category === activeCategory)
   }, [activeCategory])
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(portfolioData.contact.email)
-      setCopiedEmail(true)
-      notify('Copied Gmail address to clipboard!')
-      setTimeout(() => setCopiedEmail(false), 2000)
-    } catch {
-      notify(portfolioData.contact.email)
-    }
-  }
-
-  const handleSendGmail = (e) => {
+  const handleSubmitFormspree = async (e) => {
     e.preventDefault()
-    if (!contactForm.message.trim()) {
-      notify('Please write a message first.')
+    if (!contactForm.name.trim() || !contactForm.email.trim() || !contactForm.message.trim()) {
+      setFormState({ status: 'error', errorMessage: 'Please fill out your name, email, and message.' })
       return
     }
-    const sender = contactForm.name.trim() || 'Visitor'
-    const replyLine = contactForm.senderEmail.trim()
-      ? `\nReply-to Email: ${contactForm.senderEmail.trim()}`
-      : ''
-    const su = encodeURIComponent(`Portfolio Inquiry from ${sender}`)
-    const body = encodeURIComponent(
-      `Hi Yashwantha,\n\n${contactForm.message.trim()}${replyLine}\n\n— ${sender}`
-    )
-    const gmailUrl = `${portfolioData.contact.gmailComposeUrl}&su=${su}&body=${body}`
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer')
-    notify('Opening Gmail compose...')
+
+    setFormState({ status: 'submitting', errorMessage: '' })
+    try {
+      const response = await fetch(portfolioData.contact.formspreeEndpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: contactForm.name.trim(),
+          email: contactForm.email.trim(),
+          message: contactForm.message.trim()
+        })
+      })
+
+      if (response.ok) {
+        setFormState({ status: 'success', errorMessage: '' })
+        setContactForm({ name: '', email: '', message: '' })
+        notify('Message sent successfully!')
+      } else {
+        const result = await response.json().catch(() => null)
+        const errMsg =
+          result?.errors?.map((err) => err.message).join(', ') ||
+          'Could not send message. Please try again.'
+        setFormState({ status: 'error', errorMessage: errMsg })
+      }
+    } catch {
+      setFormState({
+        status: 'error',
+        errorMessage: 'Network error while sending. Please check your connection and retry.'
+      })
+    }
   }
 
   const openOwnerAuth = () => (isOwner ? setCustomizerOpen(true) : setOwnerLoginOpen(true))
@@ -241,11 +256,11 @@ export default function App() {
     displayedCertificates,
     tagline,
     isOwner,
-    copiedEmail,
-    onCopyEmail: copyEmail,
     contactForm,
     setContactForm,
-    onSendGmail: handleSendGmail,
+    formState,
+    resetFormStatus: () => setFormState({ status: 'idle', errorMessage: '' }),
+    onSubmitContact: handleSubmitFormspree,
     onSelectProject: setSelectedProject,
     onOpenTerminal: () => setTerminalOpen(true),
     onOpenOwnerAuth: openOwnerAuth,
@@ -283,7 +298,7 @@ export default function App() {
       <OwnerLoginModal
         isOpen={ownerLoginOpen}
         onClose={() => setOwnerLoginOpen(false)}
-        allowedEmail={portfolioData.owner.allowedEmail}
+        allowedEmailHash={portfolioData.owner.allowedEmailHash}
         expectedHash={portfolioData.owner.passcodeHash}
         onSuccess={handleOwnerLoginSuccess}
       />
@@ -291,7 +306,7 @@ export default function App() {
         <CustomizerModal
           isOpen={customizerOpen}
           onClose={() => setCustomizerOpen(false)}
-          ownerEmail={ownerEmail}
+          ownerEmail={ownerSession.email}
           onLogout={handleOwnerLogout}
           tagline={tagline}
           onSaveTagline={handleSaveTagline}

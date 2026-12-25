@@ -9,7 +9,13 @@ async function sha256Hex(value) {
     .join('')
 }
 
-export default function OwnerLoginModal({ isOpen, onClose, allowedEmail, expectedHash, onSuccess }) {
+export default function OwnerLoginModal({
+  isOpen,
+  onClose,
+  allowedEmailHash,
+  expectedHash,
+  onSuccess
+}) {
   const [email, setEmail] = useState('')
   const [passcode, setPasscode] = useState('')
   const [error, setError] = useState('')
@@ -21,23 +27,30 @@ export default function OwnerLoginModal({ isOpen, onClose, allowedEmail, expecte
     e.preventDefault()
     setError('')
     const normalizedEmail = email.trim().toLowerCase()
-    if (normalizedEmail !== allowedEmail.toLowerCase()) {
-      setError('Access denied: Only the portfolio owner email ID can enable editing.')
-      return
-    }
 
     setChecking(true)
     try {
-      const hashed = await sha256Hex(passcode)
-      if (hashed !== expectedHash) {
+      const [emailHash, passcodeHash] = await Promise.all([
+        sha256Hex(normalizedEmail),
+        sha256Hex(passcode)
+      ])
+
+      if (emailHash !== allowedEmailHash) {
+        setError('Access denied: Only the portfolio owner email ID can enable editing.')
+        setChecking(false)
+        return
+      }
+
+      if (passcodeHash !== expectedHash) {
         setError('Invalid owner passcode. Editing remains locked.')
         setChecking(false)
         return
       }
+
       setEmail('')
       setPasscode('')
       setError('')
-      onSuccess(normalizedEmail)
+      onSuccess(normalizedEmail, emailHash)
     } catch {
       setError('Browser cryptography unavailable in this context.')
     } finally {

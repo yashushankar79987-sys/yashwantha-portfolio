@@ -3,9 +3,8 @@ import {
   Award,
   Briefcase,
   Camera,
-  Check,
+  CheckCircle2,
   Code2,
-  Copy,
   Edit3,
   ExternalLink,
   Github,
@@ -13,7 +12,6 @@ import {
   Laptop,
   Linkedin,
   Lock,
-  Mail,
   MapPin,
   MessageCircle,
   Moon,
@@ -36,11 +34,11 @@ export default function MobileVersion({
   displayedCertificates,
   tagline,
   isOwner,
-  copiedEmail,
-  onCopyEmail,
   contactForm,
   setContactForm,
-  onSendGmail,
+  formState,
+  resetFormStatus,
+  onSubmitContact,
   onSelectProject,
   onOpenOwnerAuth,
   onOpenCustomizer
@@ -154,17 +152,16 @@ export default function MobileVersion({
               <p>{activePersona.headline}</p>
             </div>
 
-            {/* One-Tap Action Grid (Gmail, GitHub, LinkedIn only) */}
+            {/* One-Tap Action Grid (Direct Message Form, GitHub, LinkedIn) */}
             <div className="mob-quick-grid">
-              <a
-                href={data.contact.gmailComposeUrl}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => jumpTo('contact', 'mob-contact')}
                 className="mob-action-chip primary"
               >
-                <Mail size={16} />
-                <span>Gmail</span>
-              </a>
+                <MessageCircle size={16} />
+                <span>Message</span>
+              </button>
               <a
                 href={data.contact.github}
                 target="_blank"
@@ -353,66 +350,92 @@ export default function MobileVersion({
             </div>
           </section>
 
-          {/* Mobile Direct Contact — Gmail Only */}
+          {/* Mobile Direct Contact — Formspree */}
           <section id="mob-contact" className="mob-section">
             <div className="mob-section-head">
               <span className="eyebrow">Direct Message</span>
-              <h2>Contact via Gmail</h2>
+              <h2>Send a Message</h2>
             </div>
 
-            <div className="mob-card" style={{ marginBottom: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                <div style={{ minWidth: 0 }}>
-                  <div className="contact-meta-label">GMAIL</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 600, overflowWrap: 'anywhere' }}>
-                    {data.contact.email}
+            <div className="mob-card">
+              {formState.status === 'success' ? (
+                <div style={{ display: 'grid', gap: 10, textAlign: 'center', padding: '16px 6px' }}>
+                  <div className="cert-icon" style={{ margin: '0 auto', width: 44, height: 44 }}>
+                    <CheckCircle2 size={22} />
                   </div>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem' }}>
+                    Message Sent!
+                  </h3>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    Thanks for reaching out. I&apos;ll reply to your email soon.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    style={{ margin: '4px auto 0', padding: '9px 14px', fontSize: '0.84rem' }}
+                    onClick={resetFormStatus}
+                  >
+                    Send Another
+                  </button>
                 </div>
-                <button className="icon-pill" onClick={onCopyEmail}>
-                  {copiedEmail ? <Check size={13} /> : <Copy size={13} />}
-                  <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
-                </button>
-              </div>
-            </div>
+              ) : (
+                <form className="contact-form" onSubmit={onSubmitContact}>
+                  <div className="field">
+                    <label htmlFor="m-name">Your Name</label>
+                    <input
+                      id="m-name"
+                      name="name"
+                      required
+                      value={contactForm.name}
+                      onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="m-email">Your Email</label>
+                    <input
+                      id="m-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={contactForm.email}
+                      onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="m-msg">Message</label>
+                    <textarea
+                      id="m-msg"
+                      name="message"
+                      rows={3}
+                      required
+                      value={contactForm.message}
+                      onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                      placeholder="Write your message..."
+                    />
+                  </div>
 
-            <form className="mob-card contact-form" onSubmit={onSendGmail}>
-              <div className="field">
-                <label htmlFor="m-name">Your Name</label>
-                <input
-                  id="m-name"
-                  required
-                  value={contactForm.name}
-                  onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                  placeholder="Your name"
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="m-email">Your Gmail / Email (optional)</label>
-                <input
-                  id="m-email"
-                  type="email"
-                  value={contactForm.senderEmail}
-                  onChange={(e) => setContactForm({ ...contactForm, senderEmail: e.target.value })}
-                  placeholder="you@gmail.com"
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="m-msg">Message</label>
-                <textarea
-                  id="m-msg"
-                  rows={3}
-                  required
-                  value={contactForm.message}
-                  onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                  placeholder="Write your message..."
-                />
-              </div>
-              <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center', padding: '12px' }}>
-                <Send size={15} />
-                <span>Send via Gmail</span>
-                <ExternalLink size={14} />
-              </button>
-            </form>
+                  {formState.status === 'error' && (
+                    <p style={{ color: '#fca5a5', fontSize: '0.8rem' }}>
+                      {formState.errorMessage}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={formState.status === 'submitting'}
+                    style={{ justifyContent: 'center', padding: '12px' }}
+                  >
+                    <Send size={15} />
+                    <span>
+                      {formState.status === 'submitting' ? 'Sending...' : 'Send Message'}
+                    </span>
+                  </button>
+                </form>
+              )}
+            </div>
 
             <div className="mob-footer">
               <span>© 2026 {data.identity.name}</span>

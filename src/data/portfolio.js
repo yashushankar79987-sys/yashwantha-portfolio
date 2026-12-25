@@ -1,7 +1,7 @@
 export const portfolioData = {
   owner: {
-    allowedEmail: "yashushankar79987@gmail.com",
-    // SHA-256 hash of owner passcode (default: "Yashu@2026")
+    // SHA-256 hashes keep personal email & passcode private in public bundle
+    allowedEmailHash: "2628a12fac0d1b5936f0ddb52addead0cdee6db5cbf6e127308d038761c19831",
     passcodeHash: "041d5e11534023342ba62839411adf1d6e7ddc15de62460032918af058decf92"
   },
 
@@ -27,8 +27,7 @@ export const portfolioData = {
   },
 
   contact: {
-    email: "yashushankar79987@gmail.com",
-    gmailComposeUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=yashushankar79987@gmail.com",
+    formspreeEndpoint: "https://formspree.io/f/mdezykyb",
     github: "https://github.com/yashushankar79987-sys",
     githubHandle: "@yashushankar79987-sys",
     linkedin: "https://www.linkedin.com/in/yashwantha-b-u-5a740942b",

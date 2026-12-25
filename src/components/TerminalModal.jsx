@@ -57,7 +57,7 @@ export default function TerminalModal({
         '  skills     — Technical & creative stack',
         '  sturdydo   — Community media & video editing',
         '  certs      — Licenses & certifications',
-        '  contact    — Gmail contact address',
+        '  contact    — Direct message form & socials',
         '  clear      — Clear terminal output'
       ].join('\n')
     } else if (cmd === 'whoami') {
@@ -78,7 +78,7 @@ export default function TerminalModal({
     } else if (cmd === 'certs') {
       response = certificates.map((c) => `• ${c.title} — ${c.issuer} (${c.date})`).join('\n')
     } else if (cmd === 'contact') {
-      response = `Gmail: ${data.contact.email}\nCompose: ${data.contact.gmailComposeUrl}`
+      response = `Direct Contact: Use the on-page message form (#contact) to reach me privately.\nGitHub:   ${data.contact.github}\nLinkedIn: ${data.contact.linkedin}`
     } else {
       response = `Command not found: "${cmd}". Type "help" for available commands.`
     }

@@ -2,19 +2,18 @@ import React from 'react'
 import {
   Award,
   Camera,
-  Check,
+  CheckCircle2,
   Code2,
-  Copy,
   Edit3,
   ExternalLink,
   Github,
   Laptop,
   Linkedin,
   Lock,
-  Mail,
   MapPin,
   Moon,
   Send,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Sun,
@@ -36,11 +35,11 @@ export default function LaptopVersion({
   displayedCertificates,
   tagline,
   isOwner,
-  copiedEmail,
-  onCopyEmail,
   contactForm,
   setContactForm,
-  onSendGmail,
+  formState,
+  resetFormStatus,
+  onSubmitContact,
   onSelectProject,
   onOpenTerminal,
   onOpenOwnerAuth,
@@ -113,7 +112,7 @@ export default function LaptopVersion({
           </button>
 
           <a href="#contact" className="icon-pill primary">
-            <span>Gmail Me</span>
+            <span>Message Me</span>
           </a>
         </div>
       </header>
@@ -452,92 +451,142 @@ export default function LaptopVersion({
           </div>
         </section>
 
-        {/* Contact — Gmail Only */}
+        {/* Contact — Private Formspree Direct Inbox */}
         <section id="contact" className="section">
           <div className="section-header">
             <div>
               <span className="eyebrow">05 / Direct Contact</span>
-              <h2 className="section-title">Message Me Directly on Gmail</h2>
+              <h2 className="section-title">Send Me a Direct Message</h2>
               <p className="section-sub">
-                Send a message directly to my Gmail for collaborations, hackathon builds, or video editing work.
+                Messages submitted here are delivered directly to my private inbox for collaborations, hackathon builds, or video editing projects.
               </p>
             </div>
           </div>
 
           <div className="contact-grid">
-            <div className="contact-cards" style={{ alignContent: 'start' }}>
-              <div className="contact-tile">
-                <div className="contact-left">
-                  <div className="cert-icon">
-                    <Mail size={18} />
-                  </div>
-                  <div>
-                    <div className="contact-meta-label">GMAIL</div>
-                    <div className="contact-meta-val">{data.contact.email}</div>
-                  </div>
+            <div className="glass-panel" style={{ display: 'grid', gap: 16, alignContent: 'start' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div className="cert-icon">
+                  <ShieldCheck size={20} />
                 </div>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <button className="icon-pill" onClick={onCopyEmail}>
-                    {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
-                    <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
-                  </button>
-                  <a
-                    href={data.contact.gmailComposeUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="icon-pill primary"
-                  >
-                    <span>Open Gmail</span>
-                    <ExternalLink size={13} />
-                  </a>
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem' }}>
+                    Direct Private Inbox
+                  </h3>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    No redirects — submit right from this page.
+                  </p>
                 </div>
+              </div>
+
+              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)' }}>
+                Use the message form to reach me directly. Share your email address in the form so I can reply to your inquiry promptly.
+              </p>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <a
+                  href={data.contact.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary"
+                >
+                  <Github size={16} />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={data.contact.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary"
+                >
+                  <Linkedin size={16} />
+                  <span>LinkedIn</span>
+                </a>
               </div>
             </div>
 
-            <form className="glass-panel contact-form" onSubmit={onSendGmail}>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>
-                Send a Direct Gmail Message
-              </h3>
-              <div className="field">
-                <label htmlFor="c-name">Your Name</label>
-                <input
-                  id="c-name"
-                  required
-                  value={contactForm.name}
-                  onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                  placeholder="Your name"
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="c-reply">Your Gmail / Email (optional)</label>
-                <input
-                  id="c-reply"
-                  type="email"
-                  value={contactForm.senderEmail}
-                  onChange={(e) =>
-                    setContactForm({ ...contactForm, senderEmail: e.target.value })
-                  }
-                  placeholder="you@gmail.com"
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="c-message">Message</label>
-                <textarea
-                  id="c-message"
-                  rows={4}
-                  required
-                  value={contactForm.message}
-                  onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                  placeholder="Write your message here..."
-                />
-              </div>
+            <div className="glass-panel">
+              {formState.status === 'success' ? (
+                <div style={{ display: 'grid', gap: 12, textAlign: 'center', padding: '24px 12px' }}>
+                  <div className="cert-icon" style={{ margin: '0 auto', width: 52, height: 52 }}>
+                    <CheckCircle2 size={26} />
+                  </div>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem' }}>
+                    Message Received!
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem' }}>
+                    Thanks for reaching out. Your message has been sent directly and I&apos;ll get back to you soon.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    style={{ margin: '6px auto 0' }}
+                    onClick={resetFormStatus}
+                  >
+                    Send Another Message
+                  </button>
+                </div>
+              ) : (
+                <form className="contact-form" onSubmit={onSubmitContact}>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>
+                    Write a Message
+                  </h3>
+                  <div className="field">
+                    <label htmlFor="c-name">Your Name</label>
+                    <input
+                      id="c-name"
+                      name="name"
+                      required
+                      value={contactForm.name}
+                      onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="c-email">Your Email</label>
+                    <input
+                      id="c-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={contactForm.email}
+                      onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="c-message">Message</label>
+                    <textarea
+                      id="c-message"
+                      name="message"
+                      rows={4}
+                      required
+                      value={contactForm.message}
+                      onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                      placeholder="Tell me about your project, hackathon, or video edit..."
+                    />
+                  </div>
 
-              <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center' }}>
-                <Send size={16} />
-                <span>Send via Gmail</span>
-                <ExternalLink size={14} />
-              </button>
-            </form>
+                  {formState.status === 'error' && (
+                    <p style={{ color: '#fca5a5', fontSize: '0.84rem' }}>
+                      {formState.errorMessage}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={formState.status === 'submitting'}
+                    style={{ justifyContent: 'center' }}
+                  >
+                    <Send size={16} />
+                    <span>
+                      {formState.status === 'submitting' ? 'Sending...' : 'Send Message'}
+                    </span>
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </section>
 

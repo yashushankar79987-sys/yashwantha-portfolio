@@ -8,7 +8,6 @@ import CustomizerModal from './components/CustomizerModal'
 import OwnerLoginModal from './components/OwnerLoginModal'
 
 const STORAGE_CERT_KEY = 'yashwantha_portfolio_certs_v2'
-const STORAGE_PHONE_KEY = 'yashwantha_portfolio_phone_v2'
 const STORAGE_TAGLINE_KEY = 'yashwantha_portfolio_tagline_v2'
 const OWNER_SESSION_KEY = 'yashwantha_owner_session_v1'
 
@@ -50,14 +49,6 @@ export default function App() {
   const isOwner =
     ownerEmail.toLowerCase() === portfolioData.owner.allowedEmail.toLowerCase()
 
-  const [phone, setPhone] = useState(() => {
-    try {
-      return localStorage.getItem(STORAGE_PHONE_KEY) || portfolioData.contact.phone || ''
-    } catch {
-      return portfolioData.contact.phone || ''
-    }
-  })
-
   const [tagline, setTagline] = useState(() => {
     try {
       return localStorage.getItem(STORAGE_TAGLINE_KEY) || portfolioData.identity.tagline
@@ -77,7 +68,7 @@ export default function App() {
 
   const [contactForm, setContactForm] = useState({
     name: '',
-    senderContact: '',
+    senderEmail: '',
     message: ''
   })
 
@@ -161,15 +152,6 @@ export default function App() {
     notify('Owner editing locked')
   }
 
-  const handleSavePhone = (nextPhone) => {
-    setPhone(nextPhone)
-    try {
-      localStorage.setItem(STORAGE_PHONE_KEY, nextPhone)
-    } catch {
-      // Ignore storage errors
-    }
-  }
-
   const handleSaveTagline = (nextTagline) => {
     const finalTagline = nextTagline || portfolioData.identity.tagline
     setTagline(finalTagline)
@@ -212,53 +194,34 @@ export default function App() {
     return portfolioData.projects.filter((p) => p.category === activeCategory)
   }, [activeCategory])
 
-  const whatsappDigits = useMemo(() => phone.replace(/\D/g, ''), [phone])
-
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(portfolioData.contact.email)
       setCopiedEmail(true)
-      notify('Copied email to clipboard!')
+      notify('Copied Gmail address to clipboard!')
       setTimeout(() => setCopiedEmail(false), 2000)
     } catch {
       notify(portfolioData.contact.email)
     }
   }
 
-  const buildMessageText = () => {
-    const sender = contactForm.name.trim() || 'A visitor'
-    const replyTo = contactForm.senderContact.trim()
-      ? `\nContact: ${contactForm.senderContact.trim()}`
-      : ''
-    return `Hi Yashwantha,\n\n${contactForm.message.trim()}${replyTo}\n\n— ${sender}`
-  }
-
-  const handleSendEmail = (e) => {
+  const handleSendGmail = (e) => {
     e.preventDefault()
     if (!contactForm.message.trim()) {
       notify('Please write a message first.')
       return
     }
-    const sub = encodeURIComponent(
-      `Portfolio Message from ${contactForm.name.trim() || 'Visitor'}`
+    const sender = contactForm.name.trim() || 'Visitor'
+    const replyLine = contactForm.senderEmail.trim()
+      ? `\nReply-to Email: ${contactForm.senderEmail.trim()}`
+      : ''
+    const su = encodeURIComponent(`Portfolio Inquiry from ${sender}`)
+    const body = encodeURIComponent(
+      `Hi Yashwantha,\n\n${contactForm.message.trim()}${replyLine}\n\n— ${sender}`
     )
-    const body = encodeURIComponent(buildMessageText())
-    window.location.href = `mailto:${portfolioData.contact.email}?subject=${sub}&body=${body}`
-    notify('Opening your email app to send directly...')
-  }
-
-  const handleSendWhatsApp = () => {
-    if (!whatsappDigits) {
-      notify('WhatsApp mobile number is not configured yet.')
-      return
-    }
-    if (!contactForm.message.trim()) {
-      notify('Please write a short message first.')
-      return
-    }
-    const text = encodeURIComponent(buildMessageText())
-    window.open(`https://wa.me/${whatsappDigits}?text=${text}`, '_blank', 'noopener,noreferrer')
-    notify('Opening WhatsApp chat with your message...')
+    const gmailUrl = `${portfolioData.contact.gmailComposeUrl}&su=${su}&body=${body}`
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer')
+    notify('Opening Gmail compose...')
   }
 
   const openOwnerAuth = () => (isOwner ? setCustomizerOpen(true) : setOwnerLoginOpen(true))
@@ -276,16 +239,13 @@ export default function App() {
     categories,
     filteredProjects,
     displayedCertificates,
-    phone,
-    whatsappDigits,
     tagline,
     isOwner,
     copiedEmail,
     onCopyEmail: copyEmail,
     contactForm,
     setContactForm,
-    onSendEmail: handleSendEmail,
-    onSendWhatsApp: handleSendWhatsApp,
+    onSendGmail: handleSendGmail,
     onSelectProject: setSelectedProject,
     onOpenTerminal: () => setTerminalOpen(true),
     onOpenOwnerAuth: openOwnerAuth,
@@ -317,7 +277,6 @@ export default function App() {
         onClose={() => setTerminalOpen(false)}
         data={{ ...portfolioData, identity: { ...portfolioData.identity, tagline } }}
         certificates={displayedCertificates}
-        phone={phone}
         isOwner={isOwner}
         onOpenOwnerAuth={openOwnerAuth}
       />
@@ -334,8 +293,6 @@ export default function App() {
           onClose={() => setCustomizerOpen(false)}
           ownerEmail={ownerEmail}
           onLogout={handleOwnerLogout}
-          phone={phone}
-          onSavePhone={handleSavePhone}
           tagline={tagline}
           onSaveTagline={handleSaveTagline}
           certificates={displayedCertificates}

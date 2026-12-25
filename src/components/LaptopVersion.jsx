@@ -13,9 +13,7 @@ import {
   Lock,
   Mail,
   MapPin,
-  MessageCircle,
   Moon,
-  Phone,
   Send,
   Smartphone,
   Sparkles,
@@ -36,16 +34,13 @@ export default function LaptopVersion({
   categories,
   filteredProjects,
   displayedCertificates,
-  phone,
-  whatsappDigits,
   tagline,
   isOwner,
   copiedEmail,
   onCopyEmail,
   contactForm,
   setContactForm,
-  onSendEmail,
-  onSendWhatsApp,
+  onSendGmail,
   onSelectProject,
   onOpenTerminal,
   onOpenOwnerAuth,
@@ -118,7 +113,7 @@ export default function LaptopVersion({
           </button>
 
           <a href="#contact" className="icon-pill primary">
-            <span>Contact</span>
+            <span>Gmail Me</span>
           </a>
         </div>
       </header>
@@ -457,27 +452,27 @@ export default function LaptopVersion({
           </div>
         </section>
 
-        {/* Contact */}
+        {/* Contact — Gmail Only */}
         <section id="contact" className="section">
           <div className="section-header">
             <div>
               <span className="eyebrow">05 / Direct Contact</span>
-              <h2 className="section-title">Message Me Directly via Email or WhatsApp</h2>
+              <h2 className="section-title">Message Me Directly on Gmail</h2>
               <p className="section-sub">
-                Send a message directly to my personal email or WhatsApp mobile number for collaborations, hackathon builds, or video editing work.
+                Send a message directly to my Gmail for collaborations, hackathon builds, or video editing work.
               </p>
             </div>
           </div>
 
           <div className="contact-grid">
-            <div className="contact-cards">
+            <div className="contact-cards" style={{ alignContent: 'start' }}>
               <div className="contact-tile">
                 <div className="contact-left">
                   <div className="cert-icon">
                     <Mail size={18} />
                   </div>
                   <div>
-                    <div className="contact-meta-label">PERSONAL EMAIL</div>
+                    <div className="contact-meta-label">GMAIL</div>
                     <div className="contact-meta-val">{data.contact.email}</div>
                   </div>
                 </div>
@@ -486,82 +481,22 @@ export default function LaptopVersion({
                     {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
                     <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
                   </button>
-                  <a href={`mailto:${data.contact.email}`} className="icon-pill primary">
-                    <span>Email</span>
+                  <a
+                    href={data.contact.gmailComposeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="icon-pill primary"
+                  >
+                    <span>Open Gmail</span>
+                    <ExternalLink size={13} />
                   </a>
                 </div>
               </div>
-
-              <div className="contact-tile">
-                <div className="contact-left">
-                  <div className="cert-icon" style={{ color: '#22c55e', background: 'rgba(34, 197, 94, 0.14)' }}>
-                    <MessageCircle size={18} />
-                  </div>
-                  <div>
-                    <div className="contact-meta-label">WHATSAPP &amp; MOBILE</div>
-                    <div className="contact-meta-val">{phone || 'Not configured'}</div>
-                  </div>
-                </div>
-                {whatsappDigits && (
-                  <div style={{ display: 'flex', gap: 8 }}>
-                    <a href={`tel:${phone}`} className="icon-pill">
-                      <Phone size={13} />
-                      <span>Call</span>
-                    </a>
-                    <a
-                      href={`https://wa.me/${whatsappDigits}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="icon-pill"
-                      style={{ borderColor: '#22c55e', color: '#22c55e' }}
-                    >
-                      <MessageCircle size={14} />
-                      <span>Chat</span>
-                    </a>
-                  </div>
-                )}
-              </div>
-
-              <a
-                href={data.contact.github}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-tile"
-              >
-                <div className="contact-left">
-                  <div className="cert-icon">
-                    <Github size={18} />
-                  </div>
-                  <div>
-                    <div className="contact-meta-label">GITHUB</div>
-                    <div className="contact-meta-val">{data.contact.githubHandle}</div>
-                  </div>
-                </div>
-                <ExternalLink size={16} style={{ color: 'var(--text-muted)' }} />
-              </a>
-
-              <a
-                href={data.contact.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-tile"
-              >
-                <div className="contact-left">
-                  <div className="cert-icon">
-                    <Linkedin size={18} />
-                  </div>
-                  <div>
-                    <div className="contact-meta-label">LINKEDIN</div>
-                    <div className="contact-meta-val">{data.contact.linkedinHandle}</div>
-                  </div>
-                </div>
-                <ExternalLink size={16} style={{ color: 'var(--text-muted)' }} />
-              </a>
             </div>
 
-            <form className="glass-panel contact-form" onSubmit={onSendEmail}>
+            <form className="glass-panel contact-form" onSubmit={onSendGmail}>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>
-                Send a Direct Message
+                Send a Direct Gmail Message
               </h3>
               <div className="field">
                 <label htmlFor="c-name">Your Name</label>
@@ -574,14 +509,15 @@ export default function LaptopVersion({
                 />
               </div>
               <div className="field">
-                <label htmlFor="c-reply">Your Email or Phone (optional)</label>
+                <label htmlFor="c-reply">Your Gmail / Email (optional)</label>
                 <input
                   id="c-reply"
-                  value={contactForm.senderContact}
+                  type="email"
+                  value={contactForm.senderEmail}
                   onChange={(e) =>
-                    setContactForm({ ...contactForm, senderContact: e.target.value })
+                    setContactForm({ ...contactForm, senderEmail: e.target.value })
                   }
-                  placeholder="How can I reach you back?"
+                  placeholder="you@gmail.com"
                 />
               </div>
               <div className="field">
@@ -596,21 +532,11 @@ export default function LaptopVersion({
                 />
               </div>
 
-              <div className="direct-send-actions">
-                <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center' }}>
-                  <Send size={16} />
-                  <span>Send via Email</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onSendWhatsApp}
-                  className={`btn btn-whatsapp ${!whatsappDigits ? 'disabled' : ''}`}
-                  style={{ justifyContent: 'center' }}
-                >
-                  <MessageCircle size={17} />
-                  <span>Send via WhatsApp</span>
-                </button>
-              </div>
+              <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center' }}>
+                <Send size={16} />
+                <span>Send via Gmail</span>
+                <ExternalLink size={14} />
+              </button>
             </form>
           </div>
         </section>

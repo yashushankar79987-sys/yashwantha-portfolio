@@ -6,8 +6,6 @@ export default function CustomizerModal({
   onClose,
   ownerEmail,
   onLogout,
-  phone,
-  onSavePhone,
   tagline,
   onSaveTagline,
   certificates,
@@ -15,7 +13,6 @@ export default function CustomizerModal({
   onDeleteCertificate,
   onNotify
 }) {
-  const [phoneInput, setPhoneInput] = useState(phone || '')
   const [taglineInput, setTaglineInput] = useState(tagline || '')
   const [title, setTitle] = useState('')
   const [issuer, setIssuer] = useState('')
@@ -24,15 +21,13 @@ export default function CustomizerModal({
   const [note, setNote] = useState('')
 
   useEffect(() => {
-    setPhoneInput(phone || '')
     setTaglineInput(tagline || '')
-  }, [phone, tagline, isOpen])
+  }, [tagline, isOpen])
 
   if (!isOpen) return null
 
   const handleSaveDetails = (e) => {
     e.preventDefault()
-    onSavePhone(phoneInput.trim())
     onSaveTagline(taglineInput.trim())
     onNotify('Owner updates saved to live portfolio!')
   }
@@ -60,7 +55,6 @@ export default function CustomizerModal({
   const buildConfigExport = () =>
     JSON.stringify(
       {
-        phone: phoneInput.trim(),
         tagline: taglineInput.trim(),
         customCertificates: certificates.filter((c) => c.isCustom)
       },
@@ -100,7 +94,7 @@ export default function CustomizerModal({
               Edit Portfolio Details
             </h2>
             <p className="section-sub" style={{ fontSize: '0.88rem' }}>
-              Visible only to you. Update your WhatsApp/mobile number, hero bio, and LinkedIn or GitHub certificates.
+              Visible only to you. Update your hero bio and LinkedIn or GitHub certificates.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -116,14 +110,6 @@ export default function CustomizerModal({
 
         <form onSubmit={handleSaveDetails} className="glass-panel" style={{ padding: 18, marginBottom: 20, display: 'grid', gap: 12 }}>
           <div className="field">
-            <label>WhatsApp / Mobile Number (with country code, e.g. +91 98XXXXXXXX)</label>
-            <input
-              value={phoneInput}
-              onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="+91 98XXXXXXXX"
-            />
-          </div>
-          <div className="field">
             <label>Hero Tagline / Bio</label>
             <textarea
               rows={2}
@@ -133,7 +119,7 @@ export default function CustomizerModal({
           </div>
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button type="submit" className="btn btn-primary" style={{ padding: '10px 18px' }}>
-              Save Phone & Bio
+              Save Bio
             </button>
           </div>
         </form>

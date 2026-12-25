@@ -6,7 +6,6 @@ export default function TerminalModal({
   onClose,
   data,
   certificates,
-  phone,
   isOwner,
   onOpenOwnerAuth
 }) {
@@ -56,9 +55,9 @@ export default function TerminalModal({
         '  whoami     — Identity, university & bio',
         '  projects   — Featured GitHub builds',
         '  skills     — Technical & creative stack',
-        '  sturdydo   — Community media & event work',
+        '  sturdydo   — Community media & video editing',
         '  certs      — Licenses & certifications',
-        '  contact    — Email, WhatsApp, GitHub & LinkedIn',
+        '  contact    — Gmail contact address',
         '  clear      — Clear terminal output'
       ].join('\n')
     } else if (cmd === 'whoami') {
@@ -75,11 +74,11 @@ export default function TerminalModal({
         .map((s) => `[${s.group}]\n  • ${s.items.join(' | ')}`)
         .join('\n\n')
     } else if (cmd === 'sturdydo') {
-      response = `Community: Sturdydo (${data.identity.communityUrl})\nRole: Video Editing, Photography & Event Media Coverage\nHighlights: Covering Bengaluru student tech events & hackathons such as Build Bengaluru 2.0.`
+      response = `Community: Sturdydo (${data.identity.communityUrl})\nRole: Professional Video Editor, Photography & Event Media Coverage\nHighlights: Covering Bengaluru student tech events & hackathons such as Build Bengaluru 2.0.`
     } else if (cmd === 'certs') {
       response = certificates.map((c) => `• ${c.title} — ${c.issuer} (${c.date})`).join('\n')
     } else if (cmd === 'contact') {
-      response = `Email:    ${data.contact.email}\nWhatsApp: ${phone || '(configure via owner mode)'}\nGitHub:   ${data.contact.github}\nLinkedIn: ${data.contact.linkedin}`
+      response = `Gmail: ${data.contact.email}\nCompose: ${data.contact.gmailComposeUrl}`
     } else {
       response = `Command not found: "${cmd}". Type "help" for available commands.`
     }

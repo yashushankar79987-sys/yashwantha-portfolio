@@ -28,7 +28,7 @@ export const portfolioData = {
 
   contact: {
     email: "yashushankar79987@gmail.com",
-    phone: "+91 6361055526",
+    gmailComposeUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=yashushankar79987@gmail.com",
     github: "https://github.com/yashushankar79987-sys",
     githubHandle: "@yashushankar79987-sys",
     linkedin: "https://www.linkedin.com/in/yashwantha-b-u-5a740942b",

@@ -17,7 +17,6 @@ import {
   MapPin,
   MessageCircle,
   Moon,
-  Phone,
   Send,
   Sun,
   User
@@ -35,16 +34,13 @@ export default function MobileVersion({
   categories,
   filteredProjects,
   displayedCertificates,
-  phone,
-  whatsappDigits,
   tagline,
   isOwner,
   copiedEmail,
   onCopyEmail,
   contactForm,
   setContactForm,
-  onSendEmail,
-  onSendWhatsApp,
+  onSendGmail,
   onSelectProject,
   onOpenOwnerAuth,
   onOpenCustomizer
@@ -62,7 +58,6 @@ export default function MobileVersion({
 
   return (
     <div className="mobile-shell-outer">
-      {/* Banner shown only on large laptop screens when previewing Mobile version */}
       <div className="mobile-preview-banner">
         <span>Mobile App Version Preview</span>
         <button className="icon-pill" onClick={() => onSwitchVersion('laptop')}>
@@ -159,29 +154,17 @@ export default function MobileVersion({
               <p>{activePersona.headline}</p>
             </div>
 
-            {/* One-Tap Thumb Action Grid */}
+            {/* One-Tap Action Grid (Gmail, GitHub, LinkedIn only) */}
             <div className="mob-quick-grid">
-              {whatsappDigits && (
-                <a
-                  href={`https://wa.me/${whatsappDigits}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mob-action-chip whatsapp"
-                >
-                  <MessageCircle size={16} />
-                  <span>WhatsApp</span>
-                </a>
-              )}
-              <a href={`mailto:${data.contact.email}`} className="mob-action-chip primary">
+              <a
+                href={data.contact.gmailComposeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mob-action-chip primary"
+              >
                 <Mail size={16} />
-                <span>Email</span>
+                <span>Gmail</span>
               </a>
-              {phone && (
-                <a href={`tel:${phone}`} className="mob-action-chip">
-                  <Phone size={16} />
-                  <span>Call</span>
-                </a>
-              )}
               <a
                 href={data.contact.github}
                 target="_blank"
@@ -214,7 +197,7 @@ export default function MobileVersion({
             ))}
           </div>
 
-          {/* Mobile Projects Carousel / Cards */}
+          {/* Mobile Projects */}
           <section id="mob-work" className="mob-section">
             <div className="mob-section-head">
               <span className="eyebrow">Creative Builds</span>
@@ -370,17 +353,17 @@ export default function MobileVersion({
             </div>
           </section>
 
-          {/* Mobile Direct Contact Studio */}
+          {/* Mobile Direct Contact — Gmail Only */}
           <section id="mob-contact" className="mob-section">
             <div className="mob-section-head">
               <span className="eyebrow">Direct Message</span>
-              <h2>Email or WhatsApp Me</h2>
+              <h2>Contact via Gmail</h2>
             </div>
 
-            <div className="mob-card" style={{ marginBottom: 12, display: 'grid', gap: 10 }}>
+            <div className="mob-card" style={{ marginBottom: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                 <div style={{ minWidth: 0 }}>
-                  <div className="contact-meta-label">EMAIL</div>
+                  <div className="contact-meta-label">GMAIL</div>
                   <div style={{ fontSize: '0.85rem', fontWeight: 600, overflowWrap: 'anywhere' }}>
                     {data.contact.email}
                   </div>
@@ -390,28 +373,9 @@ export default function MobileVersion({
                   <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-
-              {phone && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, paddingTop: 10, borderTop: '1px solid var(--border)' }}>
-                  <div>
-                    <div className="contact-meta-label">WHATSAPP / MOBILE</div>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 600 }}>{phone}</div>
-                  </div>
-                  <a
-                    href={`https://wa.me/${whatsappDigits}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="icon-pill"
-                    style={{ borderColor: '#22c55e', color: '#22c55e' }}
-                  >
-                    <MessageCircle size={13} />
-                    <span>Chat</span>
-                  </a>
-                </div>
-              )}
             </div>
 
-            <form className="mob-card contact-form" onSubmit={onSendEmail}>
+            <form className="mob-card contact-form" onSubmit={onSendGmail}>
               <div className="field">
                 <label htmlFor="m-name">Your Name</label>
                 <input
@@ -420,6 +384,16 @@ export default function MobileVersion({
                   value={contactForm.name}
                   onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
                   placeholder="Your name"
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="m-email">Your Gmail / Email (optional)</label>
+                <input
+                  id="m-email"
+                  type="email"
+                  value={contactForm.senderEmail}
+                  onChange={(e) => setContactForm({ ...contactForm, senderEmail: e.target.value })}
+                  placeholder="you@gmail.com"
                 />
               </div>
               <div className="field">
@@ -433,21 +407,11 @@ export default function MobileVersion({
                   placeholder="Write your message..."
                 />
               </div>
-              <div className="mob-send-pair">
-                <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center', padding: '11px 12px' }}>
-                  <Send size={15} />
-                  <span>Email</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onSendWhatsApp}
-                  className={`btn btn-whatsapp ${!whatsappDigits ? 'disabled' : ''}`}
-                  style={{ justifyContent: 'center', padding: '11px 12px' }}
-                >
-                  <MessageCircle size={15} />
-                  <span>WhatsApp</span>
-                </button>
-              </div>
+              <button type="submit" className="btn btn-primary" style={{ justifyContent: 'center', padding: '12px' }}>
+                <Send size={15} />
+                <span>Send via Gmail</span>
+                <ExternalLink size={14} />
+              </button>
             </form>
 
             <div className="mob-footer">

@@ -6,25 +6,26 @@ export const portfolioData = {
   },
 
   identity: {
-    name: "Yashwantha",
+    firstName: "YASHWANTHA",
     lastName: "B U",
     fullName: "Yashwantha B U",
     monogram: "YB",
-    rolePrimary: "Developer & Video Editor",
-    roleHeadline: "Developer & Pro Video Editor",
-    tagline:
-      "I'm a Computer Science student, developer, and professional video editor in Bengaluru — building practical AI, computer vision, and web tools for the public while crafting cinematic video stories at Sturdydo.",
-    extendedBio: [
-      "I'm a first-year Computer Science & Engineering (CSE) undergraduate at Sapthagiri NPS University, Bengaluru, combining full-stack & ML engineering with creative storytelling as a Professional Video Editor.",
-      "From shipping a 101-crop OpenCV & FastAPI leaf disease detector to building WordMind in Python & C and scikit-learn NLP classifiers, I love turning ideas into fast, public-ready products — and editing event reels & aftermovies for Sturdydo including Build Bengaluru 2.0."
+    roleHeadline: "Developer and professional video editor based in Bengaluru.",
+    aboutStatement:
+      "I'm a first-year computer science student at Sapthagiri NPS University and a Professional Video Editor. I build software people can actually use, and at Sturdydo I edit reels and aftermovies so a hackathon lasts longer than a weekend.",
+    tagline: "Developer and professional video editor based in Bengaluru.",
+    hashtags: [
+      ["#ComputerVision"],
+      ["#MachineLearning"],
+      ["#WebApps", "#Python"],
+      ["#VideoEditing", "#Photography"]
     ],
     location: "Bengaluru, Karnataka, India",
     university: "Sapthagiri NPS University",
     degree: "B.E. / B.Tech — Computer Science & Engineering (1st Year)",
     community: "Sturdydo",
     communityUrl: "https://sturdydo.in",
-    avatar: "/yashwantha.jpg",
-    availability: "Open to Hackathons, Internships & Video Editing"
+    avatar: "/yashwantha.jpg"
   },
 
   contact: {
@@ -32,74 +33,49 @@ export const portfolioData = {
     github: "https://github.com/yashushankar79987-sys",
     githubHandle: "@yashushankar79987-sys",
     linkedin: "https://www.linkedin.com/in/yashwantha-b-u-5a740942b",
-    linkedinHandle: "in/yashwantha-b-u-5a740942b",
-    location: "Bengaluru, India"
+    linkedinHandle: "in/yashwantha-b-u-5a740942b"
   },
 
-  aboutMetrics: [
-    { value: "101", label: "Crops in Leaf Doctor" },
-    { value: "3+", label: "Shipped GitHub Builds" },
-    { value: "Pro", label: "Video Editor @ Sturdydo" }
-  ],
-
-  featuredSkills: [
+  toolCategories: [
     {
-      id: "video",
-      name: "Video Editing",
-      sub: "Pro Post-Production",
-      percent: 95,
-      icon: "video"
-    },
-    {
-      id: "python",
-      name: "Python & ML",
-      sub: "OpenCV & scikit-learn",
-      percent: 90,
-      icon: "code"
-    },
-    {
-      id: "web",
-      name: "FastAPI & Flask",
-      sub: "Web & Vercel APIs",
-      percent: 88,
-      icon: "globe"
-    },
-    {
-      id: "c-lang",
-      name: "C & Photography",
-      sub: "Systems & Event Media",
-      percent: 85,
-      icon: "camera"
-    }
-  ],
-
-  stats: [
-    { label: "GitHub Repositories", value: "3+", detail: "Python, ML & C builds" },
-    { label: "Crops Analyzed", value: "101", detail: "Kisan Leaf Doctor CV" },
-    { label: "Creative Role", value: "Pro", detail: "Video Editor @ Sturdydo" },
-    { label: "Base Camp", value: "BLR", detail: "Sapthagiri NPS Univ." }
-  ],
-
-  personas: {
-    developer: {
-      badge: "CODE & SYSTEMS",
-      headline: "Engineering public-first AI, Computer Vision & Web apps.",
-      highlights: [
-        "FastAPI & Flask backends ready for serverless Vercel deployment",
-        "OpenCV HSV segmentation, morphological analysis & scikit-learn NLP pipelines",
-        "Multi-runtime builders: Python, C frontends, SQLite & responsive web UIs"
+      label: "Languages",
+      items: [
+        { id: "python", name: "Python" },
+        { id: "c", name: "C" },
+        { id: "js", name: "JavaScript" },
+        { id: "html5", name: "HTML5" },
+        { id: "css", name: "CSS" },
+        { id: "sqlite", name: "SQLite" }
       ]
     },
-    creator: {
-      badge: "PRO VIDEO EDITOR",
-      headline: "Professional video editing, post-production & event visuals for Bengaluru's builder culture.",
-      highlights: [
-        "Professional Video Editor crafting engaging reels, event recaps & story-driven cuts",
-        "Media Team member at Sturdydo student community (sturdydo.in) covering Build Bengaluru 2.0",
-        "Pairing rhythmic pacing, color/visual direction, and photography with modern web design"
+    {
+      label: "Vision and ML",
+      items: [
+        { id: "opencv", name: "OpenCV" },
+        { id: "sklearn", name: "scikit-learn" },
+        { id: "numpy", name: "NumPy" }
+      ]
+    },
+    {
+      label: "Web and deploy",
+      items: [
+        { id: "fastapi", name: "FastAPI" },
+        { id: "flask", name: "Flask" },
+        { id: "streamlit", name: "Streamlit" },
+        { id: "vercel", name: "Vercel" },
+        { id: "git", name: "Git" },
+        { id: "github", name: "GitHub" }
+      ]
+    },
+    {
+      label: "Video & Media",
+      items: [
+        { id: "video", name: "Video Editing" },
+        { id: "reels", name: "Reels & Cuts" },
+        { id: "camera", name: "Photography" }
       ]
     }
-  },
+  ],
 
   projects: [
     {
@@ -109,8 +85,8 @@ export const portfolioData = {
       category: "AI & Computer Vision",
       year: "2026",
       visibility: "Public Repo",
-      accent: "#10b981",
-      thumbBg: "linear-gradient(135deg, #0b1f17 0%, #10b981 120%)",
+      accent: "#1144ff",
+      emblem: "leaf",
       summary:
         "A lightweight computer vision web app helping farmers diagnose leaf diseases across 101 crops using OpenCV HSV segmentation.",
       description:
@@ -132,8 +108,8 @@ export const portfolioData = {
       category: "Web & Games",
       year: "2026",
       visibility: "Public Repo",
-      accent: "#e11d2e",
-      thumbBg: "linear-gradient(135deg, #161822 0%, #e11d2e 130%)",
+      accent: "#1144ff",
+      emblem: "grid",
       summary:
         "A multi-interface intelligent word puzzle game pairing a Flask & Vercel web app with an ML hint engine, Streamlit edition, and a C terminal frontend.",
       description:
@@ -155,8 +131,8 @@ export const portfolioData = {
       category: "ML & NLP",
       year: "2026",
       visibility: "Private Repo",
-      accent: "#6366f1",
-      thumbBg: "linear-gradient(135deg, #11131d 0%, #4f46e5 125%)",
+      accent: "#1144ff",
+      emblem: "brain",
       summary:
         "A playful full-stack Flask + SQLite grievance tracker powered by a scikit-learn TF-IDF & Naive Bayes classifier for automatic category and severity triage.",
       description:
@@ -170,25 +146,6 @@ export const portfolioData = {
       stack: ["Python", "Flask", "scikit-learn", "SQLite", "NLP / TF-IDF", "Vercel"],
       githubUrl: "https://github.com/yashushankar79987-sys/anti-meghana-ml",
       liveNote: "ML Grievance Classifier"
-    }
-  ],
-
-  skills: [
-    {
-      group: "Languages & Core",
-      items: ["Python 3", "C", "HTML5 / CSS3", "JavaScript", "SQL (SQLite)"]
-    },
-    {
-      group: "AI, CV & Machine Learning",
-      items: ["OpenCV", "scikit-learn", "TF-IDF & Naive Bayes", "NumPy", "Pillow (PIL)"]
-    },
-    {
-      group: "Web & Deployment",
-      items: ["FastAPI", "Flask", "Streamlit", "Vercel Serverless", "Git & GitHub"]
-    },
-    {
-      group: "Creative & Media",
-      items: ["Professional Video Editing", "Post-Production & Reels", "Event Photography", "Storytelling"]
     }
   ],
 

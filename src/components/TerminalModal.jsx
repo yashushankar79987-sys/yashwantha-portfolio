@@ -61,7 +61,7 @@ export default function TerminalModal({
         '  clear      — Clear terminal output'
       ].join('\n')
     } else if (cmd === 'whoami') {
-      response = `${data.identity.fullName} — ${data.identity.roleHeadline}\nUniversity: ${data.identity.university} (${data.identity.degree})\nLocation: ${data.identity.location}\nBio: "${data.identity.tagline}"`
+      response = `${data.identity.fullName} — ${data.identity.roleHeadline}\nUniversity: ${data.identity.university} (${data.identity.degree})\nLocation: ${data.identity.location}`
     } else if (cmd === 'projects') {
       response = data.projects
         .map(
@@ -70,8 +70,8 @@ export default function TerminalModal({
         )
         .join('\n\n')
     } else if (cmd === 'skills') {
-      response = data.skills
-        .map((s) => `[${s.group}]\n  • ${s.items.join(' | ')}`)
+      response = data.toolCategories
+        .map((s) => `[${s.label}]\n  • ${s.items.map((i) => i.name).join(' | ')}`)
         .join('\n\n')
     } else if (cmd === 'sturdydo') {
       response = `Community: Sturdydo (${data.identity.communityUrl})\nRole: Professional Video Editor, Photography & Event Media Coverage\nHighlights: Covering Bengaluru student tech events & hackathons such as Build Bengaluru 2.0.`

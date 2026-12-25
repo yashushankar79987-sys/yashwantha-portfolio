@@ -2,30 +2,23 @@ import React, { useState } from 'react'
 import {
   ArrowRight,
   Award,
-  Briefcase,
-  Camera,
   CheckCircle2,
-  Code2,
+  Cpu,
   Edit3,
   ExternalLink,
-  Film,
   Github,
-  Globe,
-  Home,
   Laptop,
-  Linkedin,
+  LayoutGrid,
+  Leaf,
   Lock,
-  Mail,
-  MessageCircle,
-  Send,
-  User
+  Mail
 } from 'lucide-react'
+import { ToolIcon } from './ToolIcons'
 
-const SKILL_ICONS = {
-  video: Film,
-  code: Code2,
-  globe: Globe,
-  camera: Camera
+function WorkEmblem({ type }) {
+  if (type === 'leaf') return <Leaf size={48} strokeWidth={1.8} />
+  if (type === 'grid') return <LayoutGrid size={48} strokeWidth={1.8} />
+  return <Cpu size={48} strokeWidth={1.8} />
 }
 
 export default function MobileVersion({
@@ -36,7 +29,6 @@ export default function MobileVersion({
   categories,
   filteredProjects,
   displayedCertificates,
-  tagline,
   isOwner,
   contactForm,
   setContactForm,
@@ -47,179 +39,179 @@ export default function MobileVersion({
   onOpenOwnerAuth,
   onOpenCustomizer
 }) {
-  const [activeTab, setActiveTab] = useState('home')
+  const [activeTab, setActiveTab] = useState('about')
 
-  const jumpTo = (tab, sectionId) => {
+  const jumpTo = (tab, id) => {
     setActiveTab(tab)
-    const el = document.getElementById(sectionId)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
     <div className="mobile-shell-outer">
       <div className="mobile-preview-banner">
-        <span>Mobile App Version Preview</span>
-        <button className="icon-pill" onClick={() => onSwitchVersion('laptop')}>
-          <Laptop size={13} />
-          <span>Switch to Laptop Version</span>
-        </button>
+        <span>Mobile Version Preview</span>
+        <div style={{ display: 'flex', gap: 6 }}>
+          {isOwner && (
+            <button
+              className="icon-pill"
+              style={{ borderColor: 'var(--blue)', color: 'var(--blue)' }}
+              onClick={onOpenCustomizer}
+            >
+              <Edit3 size={12} />
+            </button>
+          )}
+          <button className="icon-pill" onClick={() => onSwitchVersion('laptop')}>
+            <Laptop size={12} />
+            <span>Laptop</span>
+          </button>
+        </div>
       </div>
 
       <div className="mobile-device-frame">
-        {/* Mobile Top Bar */}
-        <header className="mob-topbar">
-          <div className="ed-brand">
-            <span className="ed-logo" style={{ width: 34, height: 34, fontSize: '0.88rem' }}>
-              {data.identity.monogram}
-            </span>
-            <div>
-              <div className="ed-brand-name" style={{ fontSize: '0.9rem' }}>
-                {data.identity.fullName}
-              </div>
-              <div className="ed-brand-sub" style={{ fontSize: '0.68rem' }}>
-                {data.identity.roleHeadline}
-              </div>
-            </div>
-          </div>
-
-          <div className="mob-top-actions">
-            {isOwner && (
-              <button
-                className="mob-icon-btn"
-                style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
-                onClick={onOpenCustomizer}
-                aria-label="Owner Edit"
-              >
-                <Edit3 size={15} />
-              </button>
-            )}
+        {/* Sticky Floating Dark Pill Bar (Matching Mobile Screenshots) */}
+        <div className="mob-sticky-pill-bar">
+          <nav className="mob-nav-pill" aria-label="Mobile navigation">
             <button
-              className="mob-icon-btn"
-              onClick={() => onSwitchVersion('laptop')}
-              title="Switch to Laptop Version"
-              aria-label="Switch to Laptop Version"
+              className={activeTab === 'about' ? 'active' : ''}
+              onClick={() => jumpTo('about', 'mob-about')}
             >
-              <Laptop size={15} />
+              About
             </button>
-          </div>
-        </header>
+            <button
+              className={activeTab === 'work' ? 'active' : ''}
+              onClick={() => jumpTo('work', 'mob-work')}
+            >
+              Work
+            </button>
+            <button
+              className={activeTab === 'tools' ? 'active' : ''}
+              onClick={() => jumpTo('tools', 'mob-tools')}
+            >
+              Tools
+            </button>
+            <button
+              className={activeTab === 'resume' ? 'active' : ''}
+              onClick={() => jumpTo('resume', 'mob-resume')}
+            >
+              Resume
+            </button>
+            <button
+              className={activeTab === 'contact' ? 'active' : ''}
+              onClick={() => jumpTo('contact', 'mob-contact')}
+            >
+              Contact
+            </button>
+          </nav>
+        </div>
 
         <div className="mob-content">
-          {/* Mobile Hero Card */}
-          <section id="mob-home" className="mob-hero-card">
-            <div className="mob-hero-visual">
-              <div className="mob-red-backdrop" aria-hidden="true" />
-              <img
-                src={data.identity.avatar}
-                alt={`${data.identity.fullName} portrait`}
-                className="mob-avatar"
-              />
+          {/* Screen 1: Mega Name + Hashtags + Blue PORT FOLIO Card */}
+          <section id="mob-top" style={{ display: 'grid', gap: 14 }}>
+            <h1 className="mob-mega-name">
+              {data.identity.firstName} <span>{data.identity.lastName}</span>
+            </h1>
+
+            <div className="cb-tags-list">
+              {data.identity.hashtags.map((row, idx) => (
+                <div
+                  className="cb-tag-row"
+                  key={idx}
+                  style={{ justifyContent: 'flex-start', fontSize: '0.78rem', padding: '7px 0' }}
+                >
+                  {row.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              ))}
             </div>
 
-            <div style={{ textAlign: 'center', marginBottom: 14 }}>
-              <span className="ed-eyebrow" style={{ marginBottom: 4 }}>
-                HELLO, I&apos;M
-              </span>
-              <h1 style={{ fontSize: '1.85rem', fontWeight: 800, lineHeight: 1.08 }}>
-                {data.identity.name}{' '}
-                <span style={{ color: 'var(--accent)' }}>{data.identity.lastName}</span>
-              </h1>
-              <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#3b404a', marginTop: 4 }}>
-                {data.identity.roleHeadline}
+            <div className="cb-blue-hero-card" style={{ minHeight: 245, padding: '20px 22px' }}>
+              <div className="cb-blue-hero-top">
+                <p className="cb-blue-hero-lead" style={{ fontSize: '0.84rem' }}>
+                  {data.identity.roleHeadline}
+                </p>
+                <div className="cb-hero-portrait-chip" style={{ width: 64, height: 76 }}>
+                  <img src={data.identity.avatar} alt={data.identity.fullName} />
+                </div>
               </div>
-              <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: 8 }}>
-                {tagline}
-              </p>
-            </div>
 
-            <div className="mob-quick-grid">
-              <button
-                type="button"
-                onClick={() => jumpTo('contact', 'mob-contact')}
-                className="mob-action-chip primary"
-              >
-                <Mail size={14} />
-                <span>Hire Me</span>
-              </button>
+              <div className="cb-blue-hero-bottom" style={{ marginTop: 22 }}>
+                <span className="cb-year-script" style={{ fontSize: '1.8rem' }}>
+                  2026
+                </span>
+                <div className="cb-portfolio-word" style={{ fontSize: '2.9rem' }}>
+                  PORT
+                  <br />
+                  FOLIO
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Screen 2: About Statement + Black GitHub / Blue LinkedIn / Light Message Me */}
+          <section id="mob-about" style={{ display: 'grid', gap: 16, scrollMarginTop: 64 }}>
+            <p className="cb-about-copy" style={{ fontSize: '1.12rem', marginBottom: 0 }}>
+              {data.identity.aboutStatement}
+            </p>
+
+            <div className="cb-stack-cards">
               <a
                 href={data.contact.github}
                 target="_blank"
                 rel="noreferrer"
-                className="mob-action-chip"
+                className="cb-action-card black"
+                style={{ minHeight: 88, padding: '16px 18px' }}
               >
-                <Github size={14} />
-                <span>GitHub</span>
+                <Github size={20} />
+                <div className="cb-action-label">
+                  <span>GitHub</span>
+                  <ExternalLink size={14} />
+                </div>
               </a>
+
               <a
                 href={data.contact.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="mob-action-chip"
+                className="cb-action-card blue"
+                style={{ minHeight: 88, padding: '16px 18px' }}
               >
-                <Linkedin size={14} />
-                <span>LinkedIn</span>
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 800 }}>
+                  IN
+                </span>
+                <div className="cb-action-label">
+                  <span>LinkedIn</span>
+                  <ExternalLink size={14} />
+                </div>
               </a>
+
+              <button
+                type="button"
+                onClick={() => jumpTo('contact', 'mob-contact')}
+                className="cb-action-card light"
+                style={{ minHeight: 88, padding: '16px 18px', textAlign: 'left' }}
+              >
+                <Mail size={19} />
+                <div className="cb-action-label">
+                  <span>Message me</span>
+                  <ArrowRight size={14} />
+                </div>
+              </button>
             </div>
           </section>
 
-          {/* Mobile Skills Cards */}
-          <section className="mob-section">
-            <div>
-              <span className="ed-eyebrow red" style={{ marginBottom: 2 }}>
-                MY SKILLS
-              </span>
-              <h2 style={{ fontSize: '1.3rem', fontWeight: 800 }}>
-                Skills That Bring Ideas to Life
-              </h2>
-            </div>
+          {/* Screen 3: Work + Tools I Use */}
+          <section id="mob-work" style={{ display: 'grid', gap: 14, scrollMarginTop: 64 }}>
+            <h2 className="cb-section-heading" style={{ fontSize: '2.2rem', marginBottom: 0 }}>
+              SELECTED <span>WORK</span>
+            </h2>
 
-            <div className="mob-skills-grid">
-              {data.featuredSkills.map((skill) => {
-                const Icon = SKILL_ICONS[skill.icon] || Code2
-                return (
-                  <div className="ed-skill-card" key={skill.id} style={{ padding: 14 }}>
-                    <div className="ed-skill-icon" style={{ width: 34, height: 34 }}>
-                      <Icon size={17} />
-                    </div>
-                    <div>
-                      <div className="ed-skill-name" style={{ fontSize: '0.86rem' }}>
-                        {skill.name}
-                      </div>
-                      <div className="ed-skill-sub" style={{ fontSize: '0.7rem' }}>
-                        {skill.sub}
-                      </div>
-                    </div>
-                    <div className="ed-progress-row">
-                      <div className="ed-progress-track">
-                        <div
-                          className="ed-progress-fill"
-                          style={{ width: `${skill.percent}%` }}
-                        />
-                      </div>
-                      <span className="ed-progress-pct">{skill.percent}%</span>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </section>
-
-          {/* Mobile Featured Projects */}
-          <section id="mob-work" className="mob-section">
-            <div>
-              <span className="ed-eyebrow red" style={{ marginBottom: 2 }}>
-                MY PORTFOLIO
-              </span>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 800 }}>Featured Projects</h2>
-            </div>
-
-            <div className="mob-filter-scroll">
+            <div className="cb-filter-row" style={{ marginBottom: 0 }}>
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  className={`ed-filter-btn ${activeCategory === cat ? 'active' : ''}`}
+                  className={`cb-filter-btn ${activeCategory === cat ? 'active' : ''}`}
                   onClick={() => setActiveCategory(cat)}
                 >
                   {cat}
@@ -227,39 +219,31 @@ export default function MobileVersion({
               ))}
             </div>
 
-            <div style={{ display: 'grid', gap: 12 }}>
+            <div style={{ display: 'grid', gap: 14 }}>
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="ed-project-card"
+                  className="cb-work-card"
                   onClick={() => onSelectProject(project)}
                   role="button"
                   tabIndex={0}
                 >
-                  <div
-                    className="ed-project-thumb"
-                    style={{ background: project.thumbBg, height: 132, padding: 14 }}
-                  >
-                    <span className="ed-thumb-badge">{project.category}</span>
-                    <div>
-                      <div className="ed-thumb-title" style={{ fontSize: '1.15rem' }}>
-                        {project.title}
-                      </div>
-                      <div className="ed-thumb-stack">
-                        {project.stack.slice(0, 3).join(' • ')}
-                      </div>
-                    </div>
+                  <div className="cb-work-emblem-box" style={{ height: 138 }}>
+                    <span className="cb-work-cat-tag">{project.category}</span>
+                    <WorkEmblem type={project.emblem} />
                   </div>
 
-                  <div className="ed-project-body" style={{ padding: '12px 14px' }}>
-                    <div>
-                      <div className="ed-project-name" style={{ fontSize: '0.92rem' }}>
-                        {project.title}
-                      </div>
-                      <div className="ed-project-sub">{project.liveNote}</div>
-                    </div>
-                    <span className="ed-arrow-circle">
-                      <ArrowRight size={14} />
+                  <div>
+                    <h3 className="cb-work-title" style={{ fontSize: '1.35rem' }}>
+                      {project.title}
+                    </h3>
+                    <p className="cb-work-summary">{project.summary}</p>
+                  </div>
+
+                  <div className="cb-work-foot">
+                    <span>{project.liveNote}</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      Inspect <ArrowRight size={13} />
                     </span>
                   </div>
                 </article>
@@ -267,108 +251,114 @@ export default function MobileVersion({
             </div>
           </section>
 
-          {/* Mobile About & Certificates */}
-          <section id="mob-about" className="mob-section">
-            <div className="mob-card">
-              <span className="ed-eyebrow red" style={{ marginBottom: 4 }}>
-                ABOUT ME
-              </span>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: 8 }}>
-                I&apos;m {data.identity.fullName}
-              </h2>
-              <div style={{ display: 'grid', gap: 10, fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                {data.identity.extendedBio.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-              </div>
-              <div className="ed-metrics-row" style={{ margin: '14px 0 6px', padding: '12px 0' }}>
-                {data.aboutMetrics.map((m) => (
-                  <div key={m.label}>
-                    <div className="ed-metric-val" style={{ fontSize: '1.18rem' }}>{m.value}</div>
-                    <div className="ed-metric-label" style={{ fontSize: '0.68rem' }}>{m.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <section id="mob-tools" style={{ display: 'grid', gap: 16, scrollMarginTop: 64 }}>
+            <h2 className="cb-section-heading" style={{ fontSize: '2.2rem', marginBottom: 0 }}>
+              TOOLS I <span>USE</span>
+            </h2>
 
-            <div>
-              <span className="ed-eyebrow red" style={{ marginBottom: 2 }}>
-                CREDENTIALS
-              </span>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Certificates &amp; Badges</h3>
-            </div>
-
-            <div style={{ display: 'grid', gap: 10 }}>
-              {displayedCertificates.map((cert) => (
-                <div className="mob-card" key={cert.id} style={{ padding: 14 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{cert.title}</div>
-                      <div style={{ fontSize: '0.76rem', color: 'var(--text-subtle)' }}>
-                        {cert.issuer} • {cert.date}
-                      </div>
+            {data.toolCategories.map((group) => (
+              <div key={group.label} style={{ display: 'grid', gap: 10 }}>
+                <div className="cb-tool-cat">{group.label}</div>
+                <div className="mob-tools-2col">
+                  {group.items.map((tool) => (
+                    <div
+                      className="cb-tool-tile"
+                      key={tool.id}
+                      style={{ width: '100%', height: 84 }}
+                    >
+                      <ToolIcon id={tool.id} />
+                      <span className="cb-tool-name">{tool.name}</span>
                     </div>
-                    <div className="ed-skill-icon" style={{ width: 32, height: 32 }}>
-                      <Award size={15} />
-                    </div>
-                  </div>
-                  <a
-                    href={cert.credentialUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 5,
-                      marginTop: 8,
-                      fontSize: '0.78rem',
-                      color: 'var(--accent)',
-                      fontWeight: 600
-                    }}
-                  >
-                    <span>Verify</span>
-                    <ExternalLink size={12} />
-                  </a>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </section>
 
-          {/* Mobile Dark CTA + Formspree Form */}
-          <section id="mob-contact" className="mob-section">
-            <div className="ed-cta-banner" style={{ padding: '22px 18px', marginBottom: 4, borderRadius: 20 }}>
-              <div className="ed-cta-content">
-                <span className="ed-eyebrow red" style={{ marginBottom: 2 }}>LET&apos;S TALK</span>
-                <h2 style={{ fontSize: '1.28rem', marginBottom: 4 }}>Got a Project in Mind?</h2>
-                <p style={{ fontSize: '0.8rem' }}>
-                  Send a message directly to my private inbox.
+          {/* Resume & Certificates */}
+          <section id="mob-resume" style={{ display: 'grid', gap: 12, scrollMarginTop: 64 }}>
+            <h2 className="cb-section-heading" style={{ fontSize: '2.2rem', marginBottom: 4 }}>
+              RESUME &amp; <span>CERTS</span>
+            </h2>
+
+            {data.journey.map((item, idx) => (
+              <div className="cb-resume-row" key={idx}>
+                <span className="cb-period">
+                  {item.period} • {item.type}
+                </span>
+                <h3 style={{ fontSize: '0.96rem', fontWeight: 700 }}>{item.title}</h3>
+                <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
+                  {item.org}
+                </div>
+                <p style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>{item.description}</p>
+              </div>
+            ))}
+
+            {displayedCertificates.map((cert) => (
+              <div className="cb-resume-row" key={cert.id}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                  <div>
+                    <span className="cb-period">
+                      {cert.issuer} • {cert.date}
+                    </span>
+                    <h3 style={{ fontSize: '0.96rem', fontWeight: 700 }}>{cert.title}</h3>
+                  </div>
+                  <Award size={16} style={{ color: 'var(--blue)', flexShrink: 0 }} />
+                </div>
+                <a
+                  href={cert.credentialUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    color: 'var(--blue)'
+                  }}
+                >
+                  <span>Verify</span>
+                  <ExternalLink size={12} />
+                </a>
+              </div>
+            ))}
+          </section>
+
+          {/* Screen 4: Cobalt Blue LET'S WORK TOGETHER + Formspree */}
+          <section id="mob-contact" style={{ scrollMarginTop: 64 }}>
+            <div
+              className="cb-contact-blue-card"
+              style={{ gridTemplateColumns: '1fr', padding: '26px 20px', gap: 22 }}
+            >
+              <div>
+                <h2 className="cb-contact-title" style={{ fontSize: '2.2rem', marginBottom: 10 }}>
+                  LET&apos;S WORK
+                  <br />
+                  TOGETHER
+                </h2>
+                <p className="cb-contact-lead" style={{ fontSize: '0.86rem' }}>
+                  Tell me what you&apos;re building or filming. I&apos;m open to internships, hackathon teams, and video editing collaborations.
                 </p>
               </div>
-            </div>
 
-            <div className="mob-card">
               {formState.status === 'success' ? (
-                <div style={{ display: 'grid', gap: 10, textAlign: 'center', padding: '14px 6px' }}>
-                  <div className="ed-skill-icon" style={{ margin: '0 auto', width: 44, height: 44 }}>
-                    <CheckCircle2 size={22} />
-                  </div>
-                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800 }}>Message Sent!</h3>
-                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                    Thanks for reaching out. I&apos;ll reply to your email soon.
+                <div style={{ display: 'grid', gap: 12, padding: '8px 0' }}>
+                  <CheckCircle2 size={32} />
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', textTransform: 'uppercase' }}>
+                    Message Sent!
+                  </h3>
+                  <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.86rem' }}>
+                    Thanks for reaching out. I&apos;ll reply soon.
                   </p>
-                  <button
-                    type="button"
-                    className="btn-outline"
-                    style={{ margin: '4px auto 0', padding: '8px 14px', fontSize: '0.8rem' }}
-                    onClick={resetFormStatus}
-                  >
-                    Send Another
+                  <button type="button" className="cb-send-pill" onClick={resetFormStatus}>
+                    Send another message
                   </button>
                 </div>
               ) : (
-                <form className="contact-form" onSubmit={onSubmitContact}>
-                  <div className="field">
-                    <label htmlFor="m-name">Your Name</label>
+                <form className="cb-underline-form" onSubmit={onSubmitContact}>
+                  <div className="cb-under-field">
+                    <label htmlFor="m-name">Your name</label>
                     <input
                       id="m-name"
                       name="name"
@@ -378,8 +368,8 @@ export default function MobileVersion({
                       placeholder="Your name"
                     />
                   </div>
-                  <div className="field">
-                    <label htmlFor="m-email">Your Email</label>
+                  <div className="cb-under-field">
+                    <label htmlFor="m-email">Your email</label>
                     <input
                       id="m-email"
                       name="email"
@@ -390,8 +380,8 @@ export default function MobileVersion({
                       placeholder="you@example.com"
                     />
                   </div>
-                  <div className="field">
-                    <label htmlFor="m-msg">Message</label>
+                  <div className="cb-under-field">
+                    <label htmlFor="m-msg">Your message</label>
                     <textarea
                       id="m-msg"
                       name="message"
@@ -404,67 +394,39 @@ export default function MobileVersion({
                   </div>
 
                   {formState.status === 'error' && (
-                    <p style={{ color: 'var(--accent)', fontSize: '0.78rem', fontWeight: 600 }}>
+                    <p style={{ color: '#ffd4d4', fontSize: '0.8rem' }}>
                       {formState.errorMessage}
                     </p>
                   )}
 
                   <button
                     type="submit"
-                    className="btn-red"
+                    className="cb-send-pill"
                     disabled={formState.status === 'submitting'}
-                    style={{ justifyContent: 'center' }}
                   >
-                    <Send size={15} />
                     <span>
-                      {formState.status === 'submitting' ? 'Sending...' : 'Send Message'}
+                      {formState.status === 'submitting' ? 'Sending...' : 'Send message'}
                     </span>
                   </button>
                 </form>
               )}
             </div>
 
-            <div className="mob-footer">
+            <div className="cb-footer" style={{ paddingBottom: 8 }}>
               <span>© 2026 {data.identity.fullName}</span>
-              <button className="owner-link" onClick={onOpenOwnerAuth}>
-                <Lock size={12} />
-                <span>{isOwner ? 'Owner Studio' : 'Owner'}</span>
-              </button>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <button className="owner-link" onClick={() => onSwitchVersion('laptop')}>
+                  <Laptop size={12} />
+                  <span>Laptop</span>
+                </button>
+                <button className="owner-link" onClick={onOpenOwnerAuth}>
+                  <Lock size={12} />
+                  <span>{isOwner ? 'Owner Studio' : 'Owner'}</span>
+                </button>
+              </div>
             </div>
           </section>
         </div>
-
-        {/* Sticky Bottom Tab Dock */}
-        <nav className="mob-bottom-dock" aria-label="Mobile navigation">
-          <button
-            className={`mob-tab ${activeTab === 'home' ? 'active' : ''}`}
-            onClick={() => jumpTo('home', 'mob-home')}
-          >
-            <Home size={18} />
-            <span>Home</span>
-          </button>
-          <button
-            className={`mob-tab ${activeTab === 'work' ? 'active' : ''}`}
-            onClick={() => jumpTo('work', 'mob-work')}
-          >
-            <Briefcase size={18} />
-            <span>Projects</span>
-          </button>
-          <button
-            className={`mob-tab ${activeTab === 'about' ? 'active' : ''}`}
-            onClick={() => jumpTo('about', 'mob-about')}
-          >
-            <User size={18} />
-            <span>About</span>
-          </button>
-          <button
-            className={`mob-tab ${activeTab === 'contact' ? 'active' : ''}`}
-            onClick={() => jumpTo('contact', 'mob-contact')}
-          >
-            <MessageCircle size={18} />
-            <span>Contact</span>
-          </button>
-        </nav>
       </div>
     </div>
   )

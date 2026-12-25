@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import {
+  ArrowRight,
   Award,
   Briefcase,
   Camera,
@@ -7,25 +8,28 @@ import {
   Code2,
   Edit3,
   ExternalLink,
+  Film,
   Github,
+  Globe,
   Home,
   Laptop,
   Linkedin,
   Lock,
-  MapPin,
+  Mail,
   MessageCircle,
-  Moon,
   Send,
-  Sun,
   User
 } from 'lucide-react'
 
+const SKILL_ICONS = {
+  video: Film,
+  code: Code2,
+  globe: Globe,
+  camera: Camera
+}
+
 export default function MobileVersion({
   data,
-  theme,
-  setTheme,
-  lens,
-  setLens,
   onSwitchVersion,
   activeCategory,
   setActiveCategory,
@@ -44,7 +48,6 @@ export default function MobileVersion({
   onOpenCustomizer
 }) {
   const [activeTab, setActiveTab] = useState('home')
-  const activePersona = data.personas[lens]
 
   const jumpTo = (tab, sectionId) => {
     setActiveTab(tab)
@@ -65,14 +68,18 @@ export default function MobileVersion({
       </div>
 
       <div className="mobile-device-frame">
-        {/* Compact Mobile Top App Bar */}
+        {/* Mobile Top Bar */}
         <header className="mob-topbar">
-          <div className="brand">
-            <span className="brand-badge">{data.identity.monogram}</span>
+          <div className="ed-brand">
+            <span className="ed-logo" style={{ width: 34, height: 34, fontSize: '0.88rem' }}>
+              {data.identity.monogram}
+            </span>
             <div>
-              <div style={{ fontSize: '0.94rem', lineHeight: 1.1 }}>{data.identity.name}</div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--accent)', fontFamily: 'var(--font-mono)' }}>
-                DEV • PRO VIDEO EDITOR
+              <div className="ed-brand-name" style={{ fontSize: '0.9rem' }}>
+                {data.identity.fullName}
+              </div>
+              <div className="ed-brand-sub" style={{ fontSize: '0.68rem' }}>
+                {data.identity.roleHeadline}
               </div>
             </div>
           </div>
@@ -96,71 +103,45 @@ export default function MobileVersion({
             >
               <Laptop size={15} />
             </button>
-            <button
-              className="mob-icon-btn"
-              onClick={() => setTheme(theme === 'obsidian' ? 'paper' : 'obsidian')}
-              aria-label="Toggle theme"
-            >
-              {theme === 'obsidian' ? <Sun size={15} /> : <Moon size={15} />}
-            </button>
           </div>
         </header>
 
         <div className="mob-content">
           {/* Mobile Hero Card */}
           <section id="mob-home" className="mob-hero-card">
-            <div className="mob-profile-row">
+            <div className="mob-hero-visual">
+              <div className="mob-red-backdrop" aria-hidden="true" />
               <img
                 src={data.identity.avatar}
-                alt={`${data.identity.name} portrait`}
+                alt={`${data.identity.fullName} portrait`}
                 className="mob-avatar"
               />
-              <div>
-                <div className="mob-status">
-                  <span className="pulse-dot" />
-                  <span>Available • BLR</span>
-                </div>
-                <h1 className="mob-title">{data.identity.name}</h1>
-                <p className="mob-subtitle">
-                  CSE @ {data.identity.university} • {data.identity.community}
-                </p>
+            </div>
+
+            <div style={{ textAlign: 'center', marginBottom: 14 }}>
+              <span className="ed-eyebrow" style={{ marginBottom: 4 }}>
+                HELLO, I&apos;M
+              </span>
+              <h1 style={{ fontSize: '1.85rem', fontWeight: 800, lineHeight: 1.08 }}>
+                {data.identity.name}{' '}
+                <span style={{ color: 'var(--accent)' }}>{data.identity.lastName}</span>
+              </h1>
+              <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#3b404a', marginTop: 4 }}>
+                {data.identity.roleHeadline}
               </div>
+              <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: 8 }}>
+                {tagline}
+              </p>
             </div>
 
-            <p className="mob-bio">{tagline}</p>
-
-            {/* Dual Lens Pill */}
-            <div className="mob-lens-row">
-              <button
-                className={`mob-lens-pill ${lens === 'developer' ? 'active' : ''}`}
-                onClick={() => setLens('developer')}
-              >
-                <Code2 size={14} />
-                <span>Developer &amp; Hacker</span>
-              </button>
-              <button
-                className={`mob-lens-pill ${lens === 'creator' ? 'active' : ''}`}
-                onClick={() => setLens('creator')}
-              >
-                <Camera size={14} />
-                <span>Pro Video Editor</span>
-              </button>
-            </div>
-
-            <div className="mob-lens-note">
-              <span className="lens-badge">{activePersona.badge}</span>
-              <p>{activePersona.headline}</p>
-            </div>
-
-            {/* One-Tap Action Grid (Direct Message Form, GitHub, LinkedIn) */}
             <div className="mob-quick-grid">
               <button
                 type="button"
                 onClick={() => jumpTo('contact', 'mob-contact')}
                 className="mob-action-chip primary"
               >
-                <MessageCircle size={16} />
-                <span>Message</span>
+                <Mail size={14} />
+                <span>Hire Me</span>
               </button>
               <a
                 href={data.contact.github}
@@ -168,7 +149,7 @@ export default function MobileVersion({
                 rel="noreferrer"
                 className="mob-action-chip"
               >
-                <Github size={16} />
+                <Github size={14} />
                 <span>GitHub</span>
               </a>
               <a
@@ -177,35 +158,68 @@ export default function MobileVersion({
                 rel="noreferrer"
                 className="mob-action-chip"
               >
-                <Linkedin size={16} />
+                <Linkedin size={14} />
                 <span>LinkedIn</span>
               </a>
             </div>
           </section>
 
-          {/* Horizontal Stat Strip */}
-          <div className="mob-stats-scroll">
-            {data.stats.map((stat) => (
-              <div className="mob-stat-pill" key={stat.label}>
-                <div className="stat-val" style={{ fontSize: '1.35rem' }}>{stat.value}</div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 600 }}>{stat.label}</div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{stat.detail}</div>
-              </div>
-            ))}
-          </div>
+          {/* Mobile Skills Cards */}
+          <section className="mob-section">
+            <div>
+              <span className="ed-eyebrow red" style={{ marginBottom: 2 }}>
+                MY SKILLS
+              </span>
+              <h2 style={{ fontSize: '1.3rem', fontWeight: 800 }}>
+                Skills That Bring Ideas to Life
+              </h2>
+            </div>
 
-          {/* Mobile Projects */}
+            <div className="mob-skills-grid">
+              {data.featuredSkills.map((skill) => {
+                const Icon = SKILL_ICONS[skill.icon] || Code2
+                return (
+                  <div className="ed-skill-card" key={skill.id} style={{ padding: 14 }}>
+                    <div className="ed-skill-icon" style={{ width: 34, height: 34 }}>
+                      <Icon size={17} />
+                    </div>
+                    <div>
+                      <div className="ed-skill-name" style={{ fontSize: '0.86rem' }}>
+                        {skill.name}
+                      </div>
+                      <div className="ed-skill-sub" style={{ fontSize: '0.7rem' }}>
+                        {skill.sub}
+                      </div>
+                    </div>
+                    <div className="ed-progress-row">
+                      <div className="ed-progress-track">
+                        <div
+                          className="ed-progress-fill"
+                          style={{ width: `${skill.percent}%` }}
+                        />
+                      </div>
+                      <span className="ed-progress-pct">{skill.percent}%</span>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+
+          {/* Mobile Featured Projects */}
           <section id="mob-work" className="mob-section">
-            <div className="mob-section-head">
-              <span className="eyebrow">Creative Builds</span>
-              <h2>Projects &amp; Websites</h2>
+            <div>
+              <span className="ed-eyebrow red" style={{ marginBottom: 2 }}>
+                MY PORTFOLIO
+              </span>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 800 }}>Featured Projects</h2>
             </div>
 
             <div className="mob-filter-scroll">
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  className={`filter-tab ${activeCategory === cat ? 'active' : ''}`}
+                  className={`ed-filter-btn ${activeCategory === cat ? 'active' : ''}`}
                   onClick={() => setActiveCategory(cat)}
                 >
                   {cat}
@@ -213,38 +227,39 @@ export default function MobileVersion({
               ))}
             </div>
 
-            <div className="mob-projects-stack">
+            <div style={{ display: 'grid', gap: 12 }}>
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="mob-project-card"
+                  className="ed-project-card"
                   onClick={() => onSelectProject(project)}
                   role="button"
                   tabIndex={0}
                 >
-                  <div className="project-top" style={{ marginBottom: 10 }}>
-                    <span className="project-cat">{project.category}</span>
-                    <span className="project-vis" style={{ color: project.accent }}>
-                      {project.visibility}
-                    </span>
+                  <div
+                    className="ed-project-thumb"
+                    style={{ background: project.thumbBg, height: 132, padding: 14 }}
+                  >
+                    <span className="ed-thumb-badge">{project.category}</span>
+                    <div>
+                      <div className="ed-thumb-title" style={{ fontSize: '1.15rem' }}>
+                        {project.title}
+                      </div>
+                      <div className="ed-thumb-stack">
+                        {project.stack.slice(0, 3).join(' • ')}
+                      </div>
+                    </div>
                   </div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.18rem', marginBottom: 4 }}>
-                    {project.title}
-                  </h3>
-                  <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginBottom: 12 }}>
-                    {project.summary}
-                  </p>
-                  <div className="tag-row" style={{ marginBottom: 10 }}>
-                    {project.stack.slice(0, 3).map((tech) => (
-                      <span key={tech} className="tech-tag">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="project-footer" style={{ paddingTop: 10 }}>
-                    <small style={{ color: 'var(--text-subtle)' }}>{project.liveNote}</small>
-                    <span>
-                      Details <ExternalLink size={13} />
+
+                  <div className="ed-project-body" style={{ padding: '12px 14px' }}>
+                    <div>
+                      <div className="ed-project-name" style={{ fontSize: '0.92rem' }}>
+                        {project.title}
+                      </div>
+                      <div className="ed-project-sub">{project.liveNote}</div>
+                    </div>
+                    <span className="ed-arrow-circle">
+                      <ArrowRight size={14} />
                     </span>
                   </div>
                 </article>
@@ -252,80 +267,49 @@ export default function MobileVersion({
             </div>
           </section>
 
-          {/* Mobile About, Skills, Journey & Certificates */}
+          {/* Mobile About & Certificates */}
           <section id="mob-about" className="mob-section">
-            <div className="mob-section-head">
-              <span className="eyebrow">Profile &amp; Craft</span>
-              <h2>About, Skills &amp; Certs</h2>
-            </div>
-
-            <div className="mob-card" style={{ marginBottom: 14 }}>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', marginBottom: 8 }}>
-                Developer, Hacker &amp; Professional Video Editor
-              </h3>
-              <div style={{ display: 'grid', gap: 10, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+            <div className="mob-card">
+              <span className="ed-eyebrow red" style={{ marginBottom: 4 }}>
+                ABOUT ME
+              </span>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: 8 }}>
+                I&apos;m {data.identity.fullName}
+              </h2>
+              <div style={{ display: 'grid', gap: 10, fontSize: '0.84rem', color: 'var(--text-muted)' }}>
                 {data.identity.extendedBio.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
-              <div style={{ marginTop: 12, fontSize: '0.8rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: 6 }}>
-                <MapPin size={14} />
-                <span>{data.identity.location}</span>
+              <div className="ed-metrics-row" style={{ margin: '14px 0 6px', padding: '12px 0' }}>
+                {data.aboutMetrics.map((m) => (
+                  <div key={m.label}>
+                    <div className="ed-metric-val" style={{ fontSize: '1.18rem' }}>{m.value}</div>
+                    <div className="ed-metric-label" style={{ fontSize: '0.68rem' }}>{m.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="mob-skills-stack">
-              {data.skills.map((group) => (
-                <div className="skill-box" key={group.group}>
-                  <h4>{group.group}</h4>
-                  <div className="skill-chips">
-                    {group.items.map((item) => (
-                      <span className="skill-chip" key={item}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
+            <div>
+              <span className="ed-eyebrow red" style={{ marginBottom: 2 }}>
+                CREDENTIALS
+              </span>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Certificates &amp; Badges</h3>
             </div>
 
-            <div className="mob-section-head" style={{ marginTop: 22 }}>
-              <span className="eyebrow">Timeline</span>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>Journey</h3>
-            </div>
-            <div style={{ display: 'grid', gap: 10 }}>
-              {data.journey.map((item, idx) => (
-                <div className="mob-card" key={idx}>
-                  <div className="timeline-period">{item.period} • {item.type}</div>
-                  <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', margin: '4px 0 2px' }}>
-                    {item.title}
-                  </h4>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 6 }}>
-                    {item.org}
-                  </div>
-                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{item.description}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mob-section-head" style={{ marginTop: 22 }}>
-              <span className="eyebrow">Credentials</span>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>Certificates</h3>
-            </div>
             <div style={{ display: 'grid', gap: 10 }}>
               {displayedCertificates.map((cert) => (
-                <div className="mob-card" key={cert.id}>
+                <div className="mob-card" key={cert.id} style={{ padding: 14 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
                     <div>
-                      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '0.98rem' }}>
-                        {cert.title}
-                      </div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{cert.title}</div>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-subtle)' }}>
                         {cert.issuer} • {cert.date}
                       </div>
                     </div>
-                    <div className="cert-icon" style={{ width: 34, height: 34 }}>
-                      <Award size={16} />
+                    <div className="ed-skill-icon" style={{ width: 32, height: 32 }}>
+                      <Award size={15} />
                     </div>
                   </div>
                   <a
@@ -336,43 +320,46 @@ export default function MobileVersion({
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 5,
-                      marginTop: 10,
-                      fontSize: '0.82rem',
+                      marginTop: 8,
+                      fontSize: '0.78rem',
                       color: 'var(--accent)',
                       fontWeight: 600
                     }}
                   >
                     <span>Verify</span>
-                    <ExternalLink size={13} />
+                    <ExternalLink size={12} />
                   </a>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Mobile Direct Contact — Formspree */}
+          {/* Mobile Dark CTA + Formspree Form */}
           <section id="mob-contact" className="mob-section">
-            <div className="mob-section-head">
-              <span className="eyebrow">Direct Message</span>
-              <h2>Send a Message</h2>
+            <div className="ed-cta-banner" style={{ padding: '22px 18px', marginBottom: 4, borderRadius: 20 }}>
+              <div className="ed-cta-content">
+                <span className="ed-eyebrow red" style={{ marginBottom: 2 }}>LET&apos;S TALK</span>
+                <h2 style={{ fontSize: '1.28rem', marginBottom: 4 }}>Got a Project in Mind?</h2>
+                <p style={{ fontSize: '0.8rem' }}>
+                  Send a message directly to my private inbox.
+                </p>
+              </div>
             </div>
 
             <div className="mob-card">
               {formState.status === 'success' ? (
-                <div style={{ display: 'grid', gap: 10, textAlign: 'center', padding: '16px 6px' }}>
-                  <div className="cert-icon" style={{ margin: '0 auto', width: 44, height: 44 }}>
+                <div style={{ display: 'grid', gap: 10, textAlign: 'center', padding: '14px 6px' }}>
+                  <div className="ed-skill-icon" style={{ margin: '0 auto', width: 44, height: 44 }}>
                     <CheckCircle2 size={22} />
                   </div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem' }}>
-                    Message Sent!
-                  </h3>
-                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800 }}>Message Sent!</h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                     Thanks for reaching out. I&apos;ll reply to your email soon.
                   </p>
                   <button
                     type="button"
-                    className="btn btn-secondary"
-                    style={{ margin: '4px auto 0', padding: '9px 14px', fontSize: '0.84rem' }}
+                    className="btn-outline"
+                    style={{ margin: '4px auto 0', padding: '8px 14px', fontSize: '0.8rem' }}
                     onClick={resetFormStatus}
                   >
                     Send Another
@@ -417,16 +404,16 @@ export default function MobileVersion({
                   </div>
 
                   {formState.status === 'error' && (
-                    <p style={{ color: '#fca5a5', fontSize: '0.8rem' }}>
+                    <p style={{ color: 'var(--accent)', fontSize: '0.78rem', fontWeight: 600 }}>
                       {formState.errorMessage}
                     </p>
                   )}
 
                   <button
                     type="submit"
-                    className="btn btn-primary"
+                    className="btn-red"
                     disabled={formState.status === 'submitting'}
-                    style={{ justifyContent: 'center', padding: '12px' }}
+                    style={{ justifyContent: 'center' }}
                   >
                     <Send size={15} />
                     <span>
@@ -438,7 +425,7 @@ export default function MobileVersion({
             </div>
 
             <div className="mob-footer">
-              <span>© 2026 {data.identity.name}</span>
+              <span>© 2026 {data.identity.fullName}</span>
               <button className="owner-link" onClick={onOpenOwnerAuth}>
                 <Lock size={12} />
                 <span>{isOwner ? 'Owner Studio' : 'Owner'}</span>
@@ -447,7 +434,7 @@ export default function MobileVersion({
           </section>
         </div>
 
-        {/* Sticky Mobile Bottom Tab Dock */}
+        {/* Sticky Bottom Tab Dock */}
         <nav className="mob-bottom-dock" aria-label="Mobile navigation">
           <button
             className={`mob-tab ${activeTab === 'home' ? 'active' : ''}`}
@@ -461,7 +448,7 @@ export default function MobileVersion({
             onClick={() => jumpTo('work', 'mob-work')}
           >
             <Briefcase size={18} />
-            <span>Work</span>
+            <span>Projects</span>
           </button>
           <button
             className={`mob-tab ${activeTab === 'about' ? 'active' : ''}`}

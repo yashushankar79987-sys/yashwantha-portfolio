@@ -269,17 +269,6 @@ export default function App() {
 
   return (
     <div onMouseMove={handleMouseMove}>
-      <div className="bg-canvas" />
-      <div
-        className="cursor-glow"
-        style={{
-          background:
-            lens === 'developer'
-              ? `radial-gradient(620px circle at ${cursor.x}% ${cursor.y}%, rgba(16, 185, 129, 0.12), transparent 65%)`
-              : `radial-gradient(620px circle at ${cursor.x}% ${cursor.y}%, rgba(245, 158, 11, 0.14), transparent 65%)`
-        }}
-      />
-
       {versionMode === 'mobile' ? (
         <MobileVersion {...sharedProps} />
       ) : (

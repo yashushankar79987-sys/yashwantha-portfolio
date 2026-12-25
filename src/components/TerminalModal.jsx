@@ -61,7 +61,7 @@ export default function TerminalModal({
         '  clear      — Clear terminal output'
       ].join('\n')
     } else if (cmd === 'whoami') {
-      response = `${data.identity.name} — ${data.identity.rolePrimary} & ${data.identity.roleSecondary}\nUniversity: ${data.identity.university} (${data.identity.degree})\nLocation: ${data.identity.location}\nBio: "${data.identity.tagline}"`
+      response = `${data.identity.fullName} — ${data.identity.roleHeadline}\nUniversity: ${data.identity.university} (${data.identity.degree})\nLocation: ${data.identity.location}\nBio: "${data.identity.tagline}"`
     } else if (cmd === 'projects') {
       response = data.projects
         .map(

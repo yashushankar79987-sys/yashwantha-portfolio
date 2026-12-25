@@ -1,31 +1,33 @@
 import React from 'react'
 import {
+  ArrowRight,
   Award,
   Camera,
   CheckCircle2,
   Code2,
   Edit3,
   ExternalLink,
+  Film,
   Github,
+  Globe,
   Laptop,
   Linkedin,
   Lock,
-  MapPin,
-  Moon,
+  Mail,
   Send,
-  ShieldCheck,
   Smartphone,
-  Sparkles,
-  Sun,
   Terminal
 } from 'lucide-react'
 
+const SKILL_ICONS = {
+  video: Film,
+  code: Code2,
+  globe: Globe,
+  camera: Camera
+}
+
 export default function LaptopVersion({
   data,
-  theme,
-  setTheme,
-  lens,
-  setLens,
   versionMode,
   onSwitchVersion,
   activeCategory,
@@ -45,220 +47,318 @@ export default function LaptopVersion({
   onOpenOwnerAuth,
   onOpenCustomizer
 }) {
-  const activePersona = data.personas[lens]
-
   return (
     <>
-      <header className="topbar">
-        <a href="#top" className="brand">
-          <span className="brand-badge">{data.identity.monogram}</span>
-          <span>{data.identity.name}</span>
-        </a>
+      {/* Clean White Sticky Header */}
+      <header className="ed-header">
+        <div className="ed-header-inner">
+          <a href="#top" className="ed-brand">
+            <span className="ed-logo">{data.identity.monogram}</span>
+            <div>
+              <div className="ed-brand-name">{data.identity.fullName}</div>
+              <div className="ed-brand-sub">{data.identity.roleHeadline}</div>
+            </div>
+          </a>
 
-        <nav className="nav-links" aria-label="Primary navigation">
-          <a href="#projects">Projects</a>
-          <a href="#about">About &amp; Stack</a>
-          <a href="#journey">Journey</a>
-          <a href="#certificates">Certificates</a>
-          <a href="#contact">Contact</a>
-        </nav>
+          <nav className="ed-nav" aria-label="Primary navigation">
+            <a href="#top" className="active">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#contact">Contact</a>
+          </nav>
 
-        <div className="nav-actions">
-          <div className="version-pill" role="group" aria-label="Website version">
-            <button
-              className={`ver-btn ${versionMode === 'laptop' ? 'active' : ''}`}
-              onClick={() => onSwitchVersion('laptop')}
-              title="Laptop version"
-            >
-              <Laptop size={13} />
-              <span>Laptop</span>
-            </button>
-            <button
-              className={`ver-btn ${versionMode === 'mobile' ? 'active' : ''}`}
-              onClick={() => onSwitchVersion('mobile')}
-              title="Switch to Mobile version"
-            >
-              <Smartphone size={13} />
-              <span>Mobile</span>
-            </button>
-          </div>
+          <div className="ed-header-actions">
+            <div className="version-pill" role="group" aria-label="Website version">
+              <button
+                className={`ver-btn ${versionMode === 'laptop' ? 'active' : ''}`}
+                onClick={() => onSwitchVersion('laptop')}
+                title="Laptop version"
+              >
+                <Laptop size={13} />
+                <span>Laptop</span>
+              </button>
+              <button
+                className={`ver-btn ${versionMode === 'mobile' ? 'active' : ''}`}
+                onClick={() => onSwitchVersion('mobile')}
+                title="Switch to Mobile version"
+              >
+                <Smartphone size={13} />
+                <span>Mobile</span>
+              </button>
+            </div>
 
-          {isOwner && (
+            {isOwner && (
+              <button
+                className="icon-pill"
+                style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+                onClick={onOpenCustomizer}
+              >
+                <Edit3 size={13} />
+                <span>Edit</span>
+              </button>
+            )}
+
             <button
               className="icon-pill"
-              style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
-              onClick={onOpenCustomizer}
+              onClick={onOpenTerminal}
+              title="Open interactive terminal (Ctrl+K)"
             >
-              <Edit3 size={14} />
-              <span>Edit</span>
+              <Terminal size={13} />
             </button>
-          )}
 
-          <button
-            className="icon-pill"
-            onClick={onOpenTerminal}
-            title="Open interactive terminal (Ctrl+K)"
-          >
-            <Terminal size={14} />
-            <span>Ctrl+K</span>
-          </button>
-
-          <button
-            className="icon-pill"
-            onClick={() => setTheme(theme === 'obsidian' ? 'paper' : 'obsidian')}
-            aria-label="Toggle theme"
-          >
-            {theme === 'obsidian' ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
-
-          <a href="#contact" className="icon-pill primary">
-            <span>Message Me</span>
-          </a>
+            <a href="#contact" className="btn-red" style={{ padding: '9px 18px', fontSize: '0.82rem' }}>
+              <span>Hire Me</span>
+            </a>
+          </div>
         </div>
       </header>
 
-      <main id="top" className="container">
-        {/* Hero */}
-        <section className="hero">
+      {/* Hero Band */}
+      <section id="top" className="ed-hero-band">
+        <div className="container ed-hero-grid">
           <div>
-            <div className="availability-pill">
-              <span className="pulse-dot" />
-              <span>{data.identity.availability}</span>
-            </div>
-
-            <h1 className="hero-title">
-              Code for the <span className="gradient-text">Public</span>.
-              <br />
-              Stories behind the <span className="gradient-text">Lens</span>.
+            <span className="ed-eyebrow">HELLO, I&apos;M</span>
+            <h1 className="ed-hero-title">
+              {data.identity.name} <span>{data.identity.lastName}</span>
             </h1>
+            <div className="ed-hero-role">{data.identity.roleHeadline}</div>
+            <p className="ed-hero-desc">{tagline}</p>
 
-            <p className="hero-lead">{tagline}</p>
-
-            <div className="lens-switcher" role="tablist" aria-label="Persona Lens">
-              <button
-                className={`lens-btn ${lens === 'developer' ? 'active' : ''}`}
-                onClick={() => setLens('developer')}
-              >
-                <Code2 size={16} />
-                <span>Developer &amp; Hacker</span>
-              </button>
-              <button
-                className={`lens-btn ${lens === 'creator' ? 'active' : ''}`}
-                onClick={() => setLens('creator')}
-              >
-                <Camera size={16} />
-                <span>Pro Video Editor</span>
-              </button>
-            </div>
-
-            <div className="lens-card">
-              <span className="lens-badge">{activePersona.badge}</span>
-              <h3>{activePersona.headline}</h3>
-              <ul className="lens-list">
-                {activePersona.highlights.map((item, i) => (
-                  <li key={i}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="hero-cta">
-              <a href="#projects" className="btn btn-primary">
-                <Sparkles size={17} />
-                <span>Explore Websites &amp; Builds</span>
+            <div className="ed-hero-ctas">
+              <a href="#portfolio" className="btn-red">
+                <span>View My Work</span>
+                <ArrowRight size={16} />
               </a>
+              <a href="#contact" className="btn-outline">
+                <span>Hire Me</span>
+                <Mail size={15} />
+              </a>
+            </div>
+
+            <div className="ed-social-row">
               <a
                 href={data.contact.github}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-secondary"
+                className="ed-social-btn"
+                title="GitHub"
+                aria-label="GitHub"
               >
-                <Github size={17} />
-                <span>GitHub</span>
+                <Github size={16} />
               </a>
               <a
                 href={data.contact.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-secondary"
+                className="ed-social-btn"
+                title="LinkedIn"
+                aria-label="LinkedIn"
               >
-                <Linkedin size={17} />
-                <span>LinkedIn</span>
+                <Linkedin size={16} />
               </a>
+              <a
+                href={data.identity.communityUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="ed-social-btn"
+                title="Sturdydo"
+                aria-label="Sturdydo"
+              >
+                <Camera size={16} />
+              </a>
+              <button
+                onClick={onOpenTerminal}
+                className="ed-social-btn"
+                title="Terminal (Ctrl+K)"
+                aria-label="Interactive Terminal"
+              >
+                <Terminal size={15} />
+              </button>
             </div>
           </div>
 
-          <div className="portrait-stage">
-            <div className="viewfinder-card">
-              <div className="viewfinder-top">
-                <span className="rec-tag">
-                  <span className="rec-dot" />
-                  <span>LIVE_PORTFOLIO // 2026</span>
-                </span>
-                <span>BLR • 12.97° N, 77.59° E</span>
-              </div>
+          <div className="ed-hero-visual">
+            <div className="ed-red-shape" aria-hidden="true" />
+            <div className="ed-hero-photo-wrap">
+              <img
+                src={data.identity.avatar}
+                alt={`${data.identity.fullName} portrait`}
+              />
+            </div>
 
-              <div className="photo-frame">
-                <img
-                  src={data.identity.avatar}
-                  alt={`${data.identity.name} portrait`}
-                />
-                <span className="crop-corner crop-tl" />
-                <span className="crop-corner crop-tr" />
-                <span className="crop-corner crop-bl" />
-                <span className="crop-corner crop-br" />
-              </div>
+            <div className="ed-script-note">
+              Crafting Code
+              <br />
+              &amp; Cinema
+            </div>
 
-              <div className="viewfinder-footer">
-                <div>
-                  <div className="vf-name">{data.identity.name}</div>
-                  <div className="vf-sub">CSE @ {data.identity.university}</div>
+            <a href="#skills" className="ed-scroll-down">
+              <span>Scroll</span>
+              <span>Down</span>
+              <span className="ed-scroll-line" />
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: My Skills */}
+      <section id="skills" className="ed-section">
+        <div className="container ed-skills-layout">
+          <div>
+            <span className="ed-eyebrow red">MY SKILLS</span>
+            <h2 className="ed-section-title">
+              Skills That Bring
+              <br />
+              Ideas to Life
+            </h2>
+            <p className="ed-section-copy">
+              I combine Python, OpenCV, and modern web frameworks with professional video editing and storytelling to craft impactful products and media.
+            </p>
+            <a href="#portfolio" className="btn-red-outline">
+              <span>Explore Projects</span>
+              <ArrowRight size={15} />
+            </a>
+          </div>
+
+          <div className="ed-skills-cards">
+            {data.featuredSkills.map((skill) => {
+              const Icon = SKILL_ICONS[skill.icon] || Code2
+              return (
+                <div className="ed-skill-card" key={skill.id}>
+                  <div className="ed-skill-icon">
+                    <Icon size={20} />
+                  </div>
+                  <div>
+                    <div className="ed-skill-name">{skill.name}</div>
+                    <div className="ed-skill-sub">{skill.sub}</div>
+                  </div>
+                  <div className="ed-progress-row">
+                    <div className="ed-progress-track">
+                      <div
+                        className="ed-progress-fill"
+                        style={{ width: `${skill.percent}%` }}
+                      />
+                    </div>
+                    <span className="ed-progress-pct">{skill.percent}%</span>
+                  </div>
                 </div>
-                <span className="vf-chip">@ {data.identity.community}</span>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: About Me */}
+      <section id="about" className="ed-section-soft">
+        <div className="container ed-about-grid">
+          <div className="ed-about-visual">
+            <div className="ed-thinker-note">
+              Creative
+              <br />
+              Thinker ⤵
+            </div>
+            <div className="ed-about-red-accent" aria-hidden="true" />
+            <div className="ed-about-photo">
+              <img
+                src={data.identity.avatar}
+                alt={`${data.identity.fullName} working`}
+              />
+            </div>
+
+            <div className="ed-floating-badge">
+              <div className="ed-floating-badge-icon">
+                <Film size={18} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '1.05rem', lineHeight: 1.1 }}>
+                  Pro Editor
+                </div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-subtle)' }}>
+                  Developer &amp; Sturdydo Media
+                </div>
               </div>
             </div>
           </div>
-        </section>
 
-        {/* Stats */}
-        <section className="stats-ribbon" aria-label="Highlights">
-          {data.stats.map((stat) => (
-            <div className="stat-card" key={stat.label}>
-              <div className="stat-val">{stat.value}</div>
-              <div className="stat-label">{stat.label}</div>
-              <div className="stat-detail">{stat.detail}</div>
+          <div style={{ position: 'relative' }}>
+            <div className="ed-dot-matrix" aria-hidden="true" />
+            <span className="ed-eyebrow red">ABOUT ME</span>
+            <h2 className="ed-section-title" style={{ marginBottom: 4 }}>
+              I&apos;m {data.identity.fullName}
+            </h2>
+            <div style={{ fontSize: '1.15rem', fontWeight: 600, color: '#3b404a', marginBottom: 14 }}>
+              {data.identity.roleHeadline}
             </div>
-          ))}
-        </section>
 
-        {/* Projects */}
-        <section id="projects" className="section">
-          <div className="section-header">
+            <div style={{ display: 'grid', gap: 12, color: 'var(--text-muted)', fontSize: '0.94rem' }}>
+              {data.identity.extendedBio.map((p, idx) => (
+                <p key={idx}>{p}</p>
+              ))}
+            </div>
+
+            <div className="ed-metrics-row">
+              {data.aboutMetrics.map((m) => (
+                <div key={m.label}>
+                  <div className="ed-metric-val">{m.value}</div>
+                  <div className="ed-metric-label">{m.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <a href="#contact" className="btn-red">
+              <span>Let&apos;s Work Together</span>
+              <ArrowRight size={16} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Featured Projects */}
+      <section id="portfolio" className="ed-section">
+        <div className="container">
+          <div className="ed-projects-head">
             <div>
-              <span className="eyebrow">01 / Creative Websites &amp; Builds</span>
-              <h2 className="section-title">Featured GitHub Engineering</h2>
-              <p className="section-sub">
-                Interactive web apps, computer vision tools, and machine learning backends from my GitHub. Click any build to inspect its architecture.
+              <span className="ed-eyebrow red">MY PORTFOLIO</span>
+              <h2 className="ed-section-title" style={{ marginBottom: 6 }}>
+                Featured Projects
+              </h2>
+              <p className="ed-section-copy" style={{ marginBottom: 0 }}>
+                A collection of my recent engineering builds from GitHub — click any card to inspect its stack &amp; details.
               </p>
             </div>
 
-            <div className="filter-tabs">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  className={`filter-tab ${activeCategory === cat ? 'active' : ''}`}
-                  onClick={() => setActiveCategory(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}>
+              <a
+                href={data.contact.github}
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.84rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+              >
+                <span>View All on GitHub</span>
+                <ArrowRight size={14} />
+              </a>
+              <div className="ed-filter-row">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    className={`ed-filter-btn ${activeCategory === cat ? 'active' : ''}`}
+                    onClick={() => setActiveCategory(cat)}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="projects-grid">
+          <div className="ed-projects-grid">
             {filteredProjects.map((project) => (
               <article
                 key={project.id}
-                className="project-card"
+                className="ed-project-card"
                 onClick={() => onSelectProject(project)}
                 role="button"
                 tabIndex={0}
@@ -266,261 +366,150 @@ export default function LaptopVersion({
                   if (e.key === 'Enter' || e.key === ' ') onSelectProject(project)
                 }}
               >
-                <div>
-                  <div className="project-top">
-                    <span className="project-cat">{project.category}</span>
-                    <span className="project-vis" style={{ color: project.accent }}>
-                      {project.visibility}
-                    </span>
+                <div className="ed-project-thumb" style={{ background: project.thumbBg }}>
+                  <span className="ed-thumb-badge">{project.category}</span>
+                  <div>
+                    <div className="ed-thumb-title">{project.title}</div>
+                    <div className="ed-thumb-stack">{project.stack.slice(0, 3).join(' • ')}</div>
                   </div>
-                  <h3>{project.title}</h3>
-                  <div className="project-repo">/{project.repoName}</div>
-                  <p className="project-summary">{project.summary}</p>
                 </div>
 
-                <div>
-                  <div className="tag-row">
-                    {project.stack.slice(0, 4).map((tech) => (
-                      <span key={tech} className="tech-tag">
-                        {tech}
-                      </span>
-                    ))}
+                <div className="ed-project-body">
+                  <div>
+                    <div className="ed-project-name">{project.title}</div>
+                    <div className="ed-project-sub">{project.liveNote}</div>
                   </div>
-                  <div className="project-footer">
-                    <small style={{ color: 'var(--text-subtle)' }}>{project.liveNote}</small>
-                    <span>
-                      Inspect <ExternalLink size={14} />
-                    </span>
-                  </div>
+                  <span className="ed-arrow-circle">
+                    <ArrowRight size={15} />
+                  </span>
                 </div>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* About & Stack */}
-        <section id="about" className="section">
-          <div className="section-header">
+      {/* Section 5: Credentials & Certificates */}
+      <section id="certificates" className="ed-section-soft">
+        <div className="container">
+          <div className="ed-projects-head">
             <div>
-              <span className="eyebrow">02 / Identity &amp; Craft</span>
-              <h2 className="section-title">About Me &amp; Technical Stack</h2>
-            </div>
-          </div>
-
-          <div className="bento-two">
-            <div className="glass-panel">
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', marginBottom: 14 }}>
-                Developer, Hacker &amp; Professional Video Editor
-              </h3>
-              <div className="bio-paragraphs">
-                {data.identity.extendedBio.map((para, idx) => (
-                  <p key={idx}>{para}</p>
-                ))}
-              </div>
-              <div
-                style={{
-                  marginTop: 20,
-                  paddingTop: 16,
-                  borderTop: '1px solid var(--border)',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 16,
-                  fontSize: '0.86rem',
-                  color: 'var(--text-muted)'
-                }}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <MapPin size={15} style={{ color: 'var(--accent)' }} />
-                  {data.identity.location}
-                </span>
-                <a
-                  href={data.identity.communityUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--accent)' }}
-                >
-                  <Camera size={15} />
-                  Sturdydo Community
-                  <ExternalLink size={13} />
-                </a>
-              </div>
-            </div>
-
-            <div className="skills-grid">
-              {data.skills.map((group) => (
-                <div className="skill-box" key={group.group}>
-                  <h4>{group.group}</h4>
-                  <div className="skill-chips">
-                    {group.items.map((item) => (
-                      <span className="skill-chip" key={item}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Journey */}
-        <section id="journey" className="section">
-          <div className="section-header">
-            <div>
-              <span className="eyebrow">03 / Education &amp; Experience</span>
-              <h2 className="section-title">Timeline &amp; Community Impact</h2>
-            </div>
-          </div>
-
-          <div className="timeline">
-            {data.journey.map((item, idx) => (
-              <div className="timeline-item" key={idx}>
-                <div>
-                  <div className="timeline-period">{item.period}</div>
-                  <div className="timeline-type">{item.type}</div>
-                </div>
-                <div className="timeline-body">
-                  <h4>{item.title}</h4>
-                  <div className="timeline-org">{item.org}</div>
-                  <p className="timeline-desc">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Certificates */}
-        <section id="certificates" className="section">
-          <div className="section-header">
-            <div>
-              <span className="eyebrow">04 / Credentials</span>
-              <h2 className="section-title">Certificates &amp; Badges</h2>
-              <p className="section-sub">
-                Community credentials, open-source milestones, and verified LinkedIn achievements.
-              </p>
+              <span className="ed-eyebrow red">CREDENTIALS &amp; COMMUNITY</span>
+              <h2 className="ed-section-title" style={{ marginBottom: 4 }}>
+                Certificates &amp; Experience
+              </h2>
             </div>
             {isOwner && (
-              <button className="btn btn-secondary" onClick={onOpenCustomizer}>
-                <Edit3 size={16} />
+              <button className="btn-red-outline" onClick={onOpenCustomizer}>
+                <Edit3 size={15} />
                 <span>Manage Certificates</span>
               </button>
             )}
           </div>
 
-          <div className="certs-grid">
+          <div className="ed-certs-grid">
             {displayedCertificates.map((cert) => (
-              <div key={cert.id} className="cert-card">
+              <div key={cert.id} className="ed-cert-card">
                 <div>
-                  <div className="cert-header">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
                     <div>
-                      <h3 className="cert-title">{cert.title}</h3>
-                      <div className="cert-issuer">
+                      <h3 style={{ fontSize: '1.02rem', fontWeight: 700, marginBottom: 3 }}>
+                        {cert.title}
+                      </h3>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-subtle)' }}>
                         {cert.issuer} • {cert.date}
                       </div>
                     </div>
-                    <div className="cert-icon">
-                      <Award size={20} />
+                    <div className="ed-skill-icon" style={{ width: 36, height: 36 }}>
+                      <Award size={18} />
                     </div>
                   </div>
                   {cert.note && (
-                    <p className="cert-note" style={{ marginTop: 12 }}>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: 10 }}>
                       {cert.note}
                     </p>
                   )}
                 </div>
 
-                <div className="cert-actions">
-                  <a
-                    href={cert.credentialUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 5,
-                      color: 'var(--accent)',
-                      fontWeight: 600
-                    }}
-                  >
-                    <span>Verify Credential</span>
-                    <ExternalLink size={14} />
-                  </a>
-                </div>
+                <a
+                  href={cert.credentialUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    color: 'var(--accent)',
+                    fontWeight: 600,
+                    fontSize: '0.82rem'
+                  }}
+                >
+                  <span>Verify Credential</span>
+                  <ExternalLink size={13} />
+                </a>
               </div>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Contact — Private Formspree Direct Inbox */}
-        <section id="contact" className="section">
-          <div className="section-header">
-            <div>
-              <span className="eyebrow">05 / Direct Contact</span>
-              <h2 className="section-title">Send Me a Direct Message</h2>
-              <p className="section-sub">
-                Messages submitted here are delivered directly to my private inbox for collaborations, hackathon builds, or video editing projects.
+      {/* Section 6: Dark CTA Banner + Formspree Direct Message */}
+      <section id="contact" className="ed-section">
+        <div className="container">
+          <div className="ed-cta-banner">
+            <div className="ed-cta-content">
+              <span className="ed-eyebrow red" style={{ marginBottom: 4 }}>
+                LET&apos;S TALK
+              </span>
+              <h2>Got a Project or Video Edit in Mind?</h2>
+              <p>
+                I&apos;m always open to software builds, hackathon collaborations, and professional video editing projects.
               </p>
             </div>
+            <a href="#direct-form" className="btn-red" style={{ position: 'relative', zIndex: 1 }}>
+              <span>Contact Me</span>
+              <ArrowRight size={16} />
+            </a>
           </div>
 
-          <div className="contact-grid">
-            <div className="glass-panel" style={{ display: 'grid', gap: 16, alignContent: 'start' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div className="cert-icon">
-                  <ShieldCheck size={20} />
-                </div>
-                <div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem' }}>
-                    Direct Private Inbox
-                  </h3>
-                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                    No redirects — submit right from this page.
-                  </p>
-                </div>
-              </div>
-
-              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)' }}>
-                Use the message form to reach me directly. Share your email address in the form so I can reply to your inquiry promptly.
+          <div id="direct-form" className="ed-contact-wrap">
+            <div className="ed-white-panel" style={{ display: 'grid', gap: 14 }}>
+              <span className="ed-eyebrow red" style={{ marginBottom: 0 }}>
+                DIRECT INBOX
+              </span>
+              <h3 style={{ fontSize: '1.35rem', fontWeight: 800 }}>
+                Send a Private Message
+              </h3>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                Use this form to send me a message directly. Your inquiry goes straight to my private inbox — no external redirects or exposed contact info.
               </p>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                <a
-                  href={data.contact.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary"
-                >
-                  <Github size={16} />
+              <div style={{ paddingTop: 10, borderTop: '1px solid var(--border)', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <a href={data.contact.github} target="_blank" rel="noreferrer" className="btn-outline" style={{ padding: '9px 16px', fontSize: '0.82rem' }}>
+                  <Github size={15} />
                   <span>GitHub</span>
                 </a>
-                <a
-                  href={data.contact.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-secondary"
-                >
-                  <Linkedin size={16} />
+                <a href={data.contact.linkedin} target="_blank" rel="noreferrer" className="btn-outline" style={{ padding: '9px 16px', fontSize: '0.82rem' }}>
+                  <Linkedin size={15} />
                   <span>LinkedIn</span>
                 </a>
               </div>
             </div>
 
-            <div className="glass-panel">
+            <div className="ed-white-panel">
               {formState.status === 'success' ? (
-                <div style={{ display: 'grid', gap: 12, textAlign: 'center', padding: '24px 12px' }}>
-                  <div className="cert-icon" style={{ margin: '0 auto', width: 52, height: 52 }}>
+                <div style={{ display: 'grid', gap: 12, textAlign: 'center', padding: '22px 10px' }}>
+                  <div className="ed-skill-icon" style={{ margin: '0 auto', width: 52, height: 52 }}>
                     <CheckCircle2 size={26} />
                   </div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem' }}>
-                    Message Received!
-                  </h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem' }}>
-                    Thanks for reaching out. Your message has been sent directly and I&apos;ll get back to you soon.
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800 }}>Message Received!</h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                    Thanks for reaching out. Your message has been sent directly and I&apos;ll reply soon.
                   </p>
                   <button
                     type="button"
-                    className="btn btn-secondary"
-                    style={{ margin: '6px auto 0' }}
+                    className="btn-outline"
+                    style={{ margin: '4px auto 0' }}
                     onClick={resetFormStatus}
                   >
                     Send Another Message
@@ -528,9 +517,6 @@ export default function LaptopVersion({
                 </div>
               ) : (
                 <form className="contact-form" onSubmit={onSubmitContact}>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>
-                    Write a Message
-                  </h3>
                   <div className="field">
                     <label htmlFor="c-name">Your Name</label>
                     <input
@@ -563,23 +549,23 @@ export default function LaptopVersion({
                       required
                       value={contactForm.message}
                       onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                      placeholder="Tell me about your project, hackathon, or video edit..."
+                      placeholder="Tell me about your project or video edit..."
                     />
                   </div>
 
                   {formState.status === 'error' && (
-                    <p style={{ color: '#fca5a5', fontSize: '0.84rem' }}>
+                    <p style={{ color: 'var(--accent)', fontSize: '0.84rem', fontWeight: 600 }}>
                       {formState.errorMessage}
                     </p>
                   )}
 
                   <button
                     type="submit"
-                    className="btn btn-primary"
+                    className="btn-red"
                     disabled={formState.status === 'submitting'}
                     style={{ justifyContent: 'center' }}
                   >
-                    <Send size={16} />
+                    <Send size={15} />
                     <span>
                       {formState.status === 'submitting' ? 'Sending...' : 'Send Message'}
                     </span>
@@ -588,25 +574,59 @@ export default function LaptopVersion({
               )}
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <footer>
-          <span>© 2026 {data.identity.name} • Bengaluru</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>
-              Press Ctrl+K for terminal
-            </span>
-            <button
-              className="owner-link"
-              onClick={onOpenOwnerAuth}
-              title={isOwner ? 'Open Owner Editor' : 'Owner Sign In'}
-            >
-              <Lock size={13} />
-              <span>{isOwner ? 'Owner Studio' : 'Owner'}</span>
-            </button>
+      {/* Footer */}
+      <footer className="ed-footer">
+        <div className="container">
+          <div className="ed-footer-top">
+            <a href="#top" className="ed-brand">
+              <span className="ed-logo">{data.identity.monogram}</span>
+              <div>
+                <div className="ed-brand-name">{data.identity.fullName}</div>
+                <div className="ed-brand-sub">{data.identity.roleHeadline}</div>
+              </div>
+            </a>
+
+            <div className="ed-nav" style={{ display: 'flex', flexWrap: 'wrap', gap: 18 }}>
+              <a href="#top">Home</a>
+              <a href="#skills">Skills</a>
+              <a href="#about">About</a>
+              <a href="#portfolio">Portfolio</a>
+              <a href="#certificates">Certificates</a>
+              <a href="#contact">Contact</a>
+            </div>
+
+            <div className="ed-social-row">
+              <a href={data.contact.github} target="_blank" rel="noreferrer" className="ed-social-btn" aria-label="GitHub">
+                <Github size={15} />
+              </a>
+              <a href={data.contact.linkedin} target="_blank" rel="noreferrer" className="ed-social-btn" aria-label="LinkedIn">
+                <Linkedin size={15} />
+              </a>
+              <a href={data.identity.communityUrl} target="_blank" rel="noreferrer" className="ed-social-btn" aria-label="Sturdydo">
+                <Camera size={15} />
+              </a>
+            </div>
           </div>
-        </footer>
-      </main>
+
+          <div className="ed-footer-bottom">
+            <span>© 2026 {data.identity.fullName}. All rights reserved.</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <span>Designed &amp; Built in Bengaluru</span>
+              <button
+                className="owner-link"
+                onClick={onOpenOwnerAuth}
+                title={isOwner ? 'Open Owner Editor' : 'Owner Sign In'}
+              >
+                <Lock size={12} />
+                <span>{isOwner ? 'Owner Studio' : 'Owner'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
     </>
   )
 }

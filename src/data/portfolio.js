@@ -6,16 +6,17 @@ export const portfolioData = {
   },
 
   identity: {
-    name: "Yashwantha B U",
-    monogram: "YBU",
-    rolePrimary: "Developer & Hacker",
-    roleSecondary: "Professional Video Editor",
+    name: "Yashwantha",
+    lastName: "B U",
+    fullName: "Yashwantha B U",
+    monogram: "YB",
+    rolePrimary: "Developer & Video Editor",
+    roleHeadline: "Developer & Pro Video Editor",
     tagline:
-      "I am a Developer, Hacker, and Professional Video Editor — building practical AI, computer vision, and full-stack web tools for the public, while crafting high-impact video edits and visual stories at Sturdydo.",
+      "I'm a Computer Science student, developer, and professional video editor in Bengaluru — building practical AI, computer vision, and web tools for the public while crafting cinematic video stories at Sturdydo.",
     extendedBio: [
-      "First-year Computer Science & Engineering (CSE) undergraduate at Sapthagiri NPS University, Bengaluru, combining software engineering with creative production as a Professional Video Editor.",
-      "On GitHub, I ship end-to-end projects built for real people — from a 101-crop plant leaf disease analyzer powered by OpenCV & FastAPI to ML-driven games in Python & C and NLP grievance classifiers with scikit-learn.",
-      "As a Professional Video Editor and Media Team member at the Sturdydo student community, I edit reels, aftermovies, and event coverage alongside photography for Bengaluru hackathons like Build Bengaluru 2.0."
+      "I'm a first-year Computer Science & Engineering (CSE) undergraduate at Sapthagiri NPS University, Bengaluru, combining full-stack & ML engineering with creative storytelling as a Professional Video Editor.",
+      "From shipping a 101-crop OpenCV & FastAPI leaf disease detector to building WordMind in Python & C and scikit-learn NLP classifiers, I love turning ideas into fast, public-ready products — and editing event reels & aftermovies for Sturdydo including Build Bengaluru 2.0."
     ],
     location: "Bengaluru, Karnataka, India",
     university: "Sapthagiri NPS University",
@@ -23,7 +24,7 @@ export const portfolioData = {
     community: "Sturdydo",
     communityUrl: "https://sturdydo.in",
     avatar: "/yashwantha.jpg",
-    availability: "Open to Hackathons, Internships & Creative Tech Collabs"
+    availability: "Open to Hackathons, Internships & Video Editing"
   },
 
   contact: {
@@ -35,16 +36,53 @@ export const portfolioData = {
     location: "Bengaluru, India"
   },
 
+  aboutMetrics: [
+    { value: "101", label: "Crops in Leaf Doctor" },
+    { value: "3+", label: "Shipped GitHub Builds" },
+    { value: "Pro", label: "Video Editor @ Sturdydo" }
+  ],
+
+  featuredSkills: [
+    {
+      id: "video",
+      name: "Video Editing",
+      sub: "Pro Post-Production",
+      percent: 95,
+      icon: "video"
+    },
+    {
+      id: "python",
+      name: "Python & ML",
+      sub: "OpenCV & scikit-learn",
+      percent: 90,
+      icon: "code"
+    },
+    {
+      id: "web",
+      name: "FastAPI & Flask",
+      sub: "Web & Vercel APIs",
+      percent: 88,
+      icon: "globe"
+    },
+    {
+      id: "c-lang",
+      name: "C & Photography",
+      sub: "Systems & Event Media",
+      percent: 85,
+      icon: "camera"
+    }
+  ],
+
   stats: [
     { label: "GitHub Repositories", value: "3+", detail: "Python, ML & C builds" },
     { label: "Crops Analyzed", value: "101", detail: "Kisan Leaf Doctor CV" },
-    { label: "Creative Stack", value: "Code + Lens", detail: "FastAPI, Flask & Media" },
+    { label: "Creative Role", value: "Pro", detail: "Video Editor @ Sturdydo" },
     { label: "Base Camp", value: "BLR", detail: "Sapthagiri NPS Univ." }
   ],
 
   personas: {
     developer: {
-      badge: "CODE & SYSTEMS MODE",
+      badge: "CODE & SYSTEMS",
       headline: "Engineering public-first AI, Computer Vision & Web apps.",
       highlights: [
         "FastAPI & Flask backends ready for serverless Vercel deployment",
@@ -53,7 +91,7 @@ export const portfolioData = {
       ]
     },
     creator: {
-      badge: "PRO VIDEO EDITOR & MEDIA MODE",
+      badge: "PRO VIDEO EDITOR",
       headline: "Professional video editing, post-production & event visuals for Bengaluru's builder culture.",
       highlights: [
         "Professional Video Editor crafting engaging reels, event recaps & story-driven cuts",
@@ -72,8 +110,9 @@ export const portfolioData = {
       year: "2026",
       visibility: "Public Repo",
       accent: "#10b981",
+      thumbBg: "linear-gradient(135deg, #0b1f17 0%, #10b981 120%)",
       summary:
-        "A lightweight, non-AI-bloat computer vision web app that helps farmers diagnose leaf diseases across 101 crops using OpenCV HSV segmentation.",
+        "A lightweight computer vision web app helping farmers diagnose leaf diseases across 101 crops using OpenCV HSV segmentation.",
       description:
         "Built with FastAPI, OpenCV, NumPy, and Pillow, Kisan Leaf Doctor lets farmers capture or upload a leaf photo on mobile or desktop. It rejects non-plant images using green/yellow-green foliage masking, counts spots, measures lesion sizes, classifies edge-vs-center spread, breaks down color ratios, and delivers both natural and scientific treatment guidance.",
       highlights: [
@@ -82,9 +121,9 @@ export const portfolioData = {
         "Mobile camera capture & desktop upload UI",
         "Migrated from Streamlit to FastAPI for Vercel serverless deployment"
       ],
-      stack: ["Python", "FastAPI", "OpenCV", "NumPy", "Pillow", "HTML/CSS/JS", "Vercel"],
+      stack: ["Python", "FastAPI", "OpenCV", "NumPy", "Pillow", "Vercel"],
       githubUrl: "https://github.com/yashushankar79987-sys/plant-disease-detector",
-      liveNote: "Vercel-ready FastAPI deployment"
+      liveNote: "101-Crop Leaf Analyzer"
     },
     {
       id: "wordmind",
@@ -93,7 +132,8 @@ export const portfolioData = {
       category: "Web & Games",
       year: "2026",
       visibility: "Public Repo",
-      accent: "#f59e0b",
+      accent: "#e11d2e",
+      thumbBg: "linear-gradient(135deg, #161822 0%, #e11d2e 130%)",
       summary:
         "A multi-interface intelligent word puzzle game pairing a Flask & Vercel web app with an ML hint engine, Streamlit edition, and a C terminal frontend.",
       description:
@@ -106,7 +146,7 @@ export const portfolioData = {
       ],
       stack: ["Python", "Flask", "C", "Machine Learning", "Streamlit", "Vercel"],
       githubUrl: "https://github.com/yashushankar79987-sys/wordmind-game",
-      liveNote: "Multi-frontend (Web + C + Streamlit)"
+      liveNote: "Web + C + Streamlit Game"
     },
     {
       id: "anti-meghana-ml",
@@ -115,7 +155,8 @@ export const portfolioData = {
       category: "ML & NLP",
       year: "2026",
       visibility: "Private Repo",
-      accent: "#8b5cf6",
+      accent: "#6366f1",
+      thumbBg: "linear-gradient(135deg, #11131d 0%, #4f46e5 125%)",
       summary:
         "A playful full-stack Flask + SQLite grievance tracker powered by a scikit-learn TF-IDF & Naive Bayes classifier for automatic category and severity triage.",
       description:
@@ -128,7 +169,7 @@ export const portfolioData = {
       ],
       stack: ["Python", "Flask", "scikit-learn", "SQLite", "NLP / TF-IDF", "Vercel"],
       githubUrl: "https://github.com/yashushankar79987-sys/anti-meghana-ml",
-      liveNote: "Private GitHub Repository"
+      liveNote: "ML Grievance Classifier"
     }
   ],
 
@@ -181,11 +222,11 @@ export const portfolioData = {
   certificates: [
     {
       id: "sturdydo-media-credential",
-      title: "Media & Technical Team Contributor",
+      title: "Professional Video Editor & Media Team",
       issuer: "Sturdydo Student Community",
       date: "2026",
       credentialUrl: "https://sturdydo.in",
-      note: "Active contributor in video editing, event photography, and community tech coverage including Build Bengaluru 2.0."
+      note: "Active contributor in professional video editing, event photography, and community tech coverage including Build Bengaluru 2.0."
     },
     {
       id: "github-builder-credential",

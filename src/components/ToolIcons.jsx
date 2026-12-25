@@ -135,3 +135,59 @@ export function ToolIcon({ id }) {
       return null
   }
 }
+
+export function PixelProjectEmblem({ type }) {
+  if (type === 'leaf') {
+    return (
+      <svg width="108" height="108" viewBox="0 0 24 24" fill="#FFFFFF" shapeRendering="crispEdges">
+        <rect x="5" y="4" width="4" height="1" />
+        <rect x="5" y="5" width="7" height="1" />
+        <rect x="4" y="6" width="10" height="1" />
+        <rect x="4" y="7" width="12" height="1" />
+        <rect x="4" y="8" width="13" height="1" />
+        <rect x="5" y="9" width="13" height="1" />
+        <rect x="5" y="10" width="14" height="1" />
+        <rect x="6" y="11" width="13" height="1" />
+        <rect x="7" y="12" width="12" height="1" />
+        <rect x="8" y="13" width="11" height="1" />
+        <rect x="9" y="14" width="10" height="1" />
+        <rect x="11" y="15" width="8" height="1" />
+        <rect x="13" y="16" width="6" height="1" />
+        <rect x="15" y="17" width="5" height="1" />
+        <rect x="18" y="18" width="2" height="2" />
+        {/* diagonal stem cutout */}
+        <rect x="6" y="6" width="1" height="1" fill="#1144FF" />
+        <rect x="7" y="7" width="1" height="1" fill="#1144FF" />
+        <rect x="8" y="8" width="1" height="1" fill="#1144FF" />
+        <rect x="9" y="9" width="1" height="1" fill="#1144FF" />
+        <rect x="10" y="10" width="1" height="1" fill="#1144FF" />
+        <rect x="11" y="11" width="1" height="1" fill="#1144FF" />
+        <rect x="12" y="12" width="1" height="1" fill="#1144FF" />
+        <rect x="13" y="13" width="1" height="1" fill="#1144FF" />
+        <rect x="14" y="14" width="1" height="1" fill="#1144FF" />
+        <rect x="15" y="15" width="1" height="1" fill="#1144FF" />
+      </svg>
+    )
+  }
+  if (type === 'grid') {
+    return (
+      <svg width="108" height="108" viewBox="0 0 24 24" fill="#FFFFFF" shapeRendering="crispEdges">
+        <rect x="4" y="4" width="4" height="4" />
+        <rect x="10" y="4" width="4" height="4" opacity="0.5" />
+        <rect x="16" y="4" width="4" height="4" />
+        <rect x="4" y="10" width="4" height="4" opacity="0.5" />
+        <rect x="10" y="10" width="4" height="4" />
+        <rect x="16" y="10" width="4" height="4" opacity="0.5" />
+        <rect x="4" y="16" width="4" height="4" />
+        <rect x="10" y="16" width="4" height="4" />
+        <rect x="16" y="16" width="4" height="4" />
+      </svg>
+    )
+  }
+  // Anti-Meghana geometric bracket emblem matching screenshot
+  return (
+    <svg width="116" height="84" viewBox="0 0 32 22" fill="#FFFFFF">
+      <path d="M5 2h22v4h-3v10h3v4H5v-4h3V6H5V2zm7 4v3h8V6h-8zm0 7v3h8v-3h-8z" />
+    </svg>
+  )
+}

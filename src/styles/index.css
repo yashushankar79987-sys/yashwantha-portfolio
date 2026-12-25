@@ -679,6 +679,261 @@ button {
   color: var(--ink-subtle);
 }
 
+/* =========================================================
+   NEW STORYBOARD SECTIONS (Grayscale Portrait, Crosshair,
+   Horizontal Work Cards, Bento Resume, Shoot-to-Screen, Full Blue CTA)
+   ========================================================= */
+.cb-about-split {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 34px;
+  align-items: stretch;
+}
+
+.cb-portrait-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 360px;
+  background: #d8d7d2;
+}
+
+.cb-portrait-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%) contrast(1.06);
+  display: block;
+}
+
+.cb-portrait-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 42px 20px 18px;
+  background: linear-gradient(to top, rgba(17, 18, 20, 0.78), transparent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.cb-about-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cb-triple-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* Crosshair Manifesto ("CODE WITH CARE + CUT WITH RHYTHM") */
+.cb-manifesto-band {
+  position: relative;
+  padding: 96px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cb-crosshair-circle {
+  position: relative;
+  width: min(460px, 86vw);
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+}
+
+.cb-crosshair-ring {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 68, 255, 0.28);
+  pointer-events: none;
+}
+
+.cb-crosshair-ring::before,
+.cb-crosshair-ring::after {
+  content: '';
+  position: absolute;
+  background: rgba(17, 68, 255, 0.24);
+}
+
+.cb-crosshair-ring::before {
+  left: 50%;
+  top: -36px;
+  bottom: -36px;
+  width: 1px;
+}
+
+.cb-crosshair-ring::after {
+  top: 50%;
+  left: -36px;
+  right: -36px;
+  height: 1px;
+}
+
+.cb-manifesto-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+  font-weight: 800;
+  line-height: 0.96;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+.cb-manifesto-plus {
+  display: block;
+  margin: 12px 0;
+  color: var(--blue);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Wide Horizontal Selected Work Cards */
+.cb-work-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.cb-work-wide-card {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--tile-border);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.cb-work-wide-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.cb-work-wide-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.cb-work-wide-pill {
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--tile-border);
+  background: var(--bg-white);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cb-work-wide-blue {
+  min-height: 215px;
+  border-radius: 14px;
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* Bento Resume */
+.cb-resume-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.cb-bento-pill-year {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Dark "FROM SHOOT TO SCREEN" NLE Timeline Section */
+.cb-shoot-band {
+  background: #101114;
+  color: #ffffff;
+  padding: 68px 0;
+}
+
+.cb-nle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid #2a2d36;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #15171c;
+}
+
+.cb-nle-col {
+  border-right: 1px solid #2a2d36;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.cb-nle-col:last-child {
+  border-right: none;
+}
+
+.cb-nle-head {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9ba1ae;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #2a2d36;
+}
+
+.cb-nle-clip {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cb-nle-clip.muted {
+  background: #1e212a;
+  color: #c7ccd6;
+  border: 1px solid #2e3340;
+}
+
+/* Full-Bleed Cobalt Blue Contact Band */
+.cb-contact-full-band {
+  background: radial-gradient(circle at 85% 95%, #2b5dff 0%, var(--blue) 55%);
+  color: #ffffff;
+  padding: 72px 0;
+}
+
+.cb-contact-full-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 42px;
+  align-items: start;
+}
+
 .owner-link {
   display: inline-flex;
   align-items: center;
@@ -1025,10 +1280,16 @@ button {
 @media (max-width: 980px) {
   .cb-hero-grid,
   .cb-about-grid,
+  .cb-about-split,
+  .cb-triple-cards,
   .cb-tool-row,
   .cb-work-grid,
+  .cb-work-wide-card,
   .cb-resume-grid,
-  .cb-contact-blue-card {
+  .cb-resume-bento,
+  .cb-nle-grid,
+  .cb-contact-blue-card,
+  .cb-contact-full-grid {
     grid-template-columns: 1fr;
   }
 

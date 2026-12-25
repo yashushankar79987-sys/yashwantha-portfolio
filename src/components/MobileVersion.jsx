@@ -1,25 +1,15 @@
 import React, { useState } from 'react'
 import {
-  ArrowRight,
   Award,
   CheckCircle2,
-  Cpu,
   Edit3,
   ExternalLink,
   Github,
   Laptop,
-  LayoutGrid,
-  Leaf,
   Lock,
   Mail
 } from 'lucide-react'
-import { ToolIcon } from './ToolIcons'
-
-function WorkEmblem({ type }) {
-  if (type === 'leaf') return <Leaf size={48} strokeWidth={1.8} />
-  if (type === 'grid') return <LayoutGrid size={48} strokeWidth={1.8} />
-  return <Cpu size={48} strokeWidth={1.8} />
-}
+import { PixelProjectEmblem, ToolIcon } from './ToolIcons'
 
 export default function MobileVersion({
   data,
@@ -69,7 +59,7 @@ export default function MobileVersion({
       </div>
 
       <div className="mobile-device-frame">
-        {/* Sticky Floating Dark Pill Bar (Matching Mobile Screenshots) */}
+        {/* Sticky Floating Dark Pill Bar */}
         <div className="mob-sticky-pill-bar">
           <nav className="mob-nav-pill" aria-label="Mobile navigation">
             <button
@@ -126,14 +116,11 @@ export default function MobileVersion({
               ))}
             </div>
 
-            <div className="cb-blue-hero-card" style={{ minHeight: 245, padding: '20px 22px' }}>
+            <div className="cb-blue-hero-card" style={{ minHeight: 235, padding: '20px 22px' }}>
               <div className="cb-blue-hero-top">
                 <p className="cb-blue-hero-lead" style={{ fontSize: '0.84rem' }}>
                   {data.identity.roleHeadline}
                 </p>
-                <div className="cb-hero-portrait-chip" style={{ width: 64, height: 76 }}>
-                  <img src={data.identity.avatar} alt={data.identity.fullName} />
-                </div>
               </div>
 
               <div className="cb-blue-hero-bottom" style={{ marginTop: 22 }}>
@@ -149,9 +136,21 @@ export default function MobileVersion({
             </div>
           </section>
 
-          {/* Screen 2: About Statement + Black GitHub / Blue LinkedIn / Light Message Me */}
-          <section id="mob-about" style={{ display: 'grid', gap: 16, scrollMarginTop: 64 }}>
-            <p className="cb-about-copy" style={{ fontSize: '1.12rem', marginBottom: 0 }}>
+          {/* Screen 2: Grayscale Portrait + Bio + Black/Blue/Light Cards */}
+          <section id="mob-about" style={{ display: 'grid', gap: 14, scrollMarginTop: 64 }}>
+            <div className="cb-portrait-card" style={{ minHeight: 270 }}>
+              <img
+                src={data.identity.avatar}
+                alt={`${data.identity.fullName} portrait`}
+              />
+              <div className="cb-portrait-overlay" style={{ fontSize: '1.4rem' }}>
+                HELLO, I&apos;M
+                <br />
+                YASHWANTHA
+              </div>
+            </div>
+
+            <p className="cb-about-copy" style={{ fontSize: '1.08rem', marginBottom: 0 }}>
               {data.identity.aboutStatement}
             </p>
 
@@ -161,7 +160,7 @@ export default function MobileVersion({
                 target="_blank"
                 rel="noreferrer"
                 className="cb-action-card black"
-                style={{ minHeight: 88, padding: '16px 18px' }}
+                style={{ minHeight: 84, padding: '15px 18px' }}
               >
                 <Github size={20} />
                 <div className="cb-action-label">
@@ -175,7 +174,7 @@ export default function MobileVersion({
                 target="_blank"
                 rel="noreferrer"
                 className="cb-action-card blue"
-                style={{ minHeight: 88, padding: '16px 18px' }}
+                style={{ minHeight: 84, padding: '15px 18px' }}
               >
                 <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 800 }}>
                   IN
@@ -190,18 +189,30 @@ export default function MobileVersion({
                 type="button"
                 onClick={() => jumpTo('contact', 'mob-contact')}
                 className="cb-action-card light"
-                style={{ minHeight: 88, padding: '16px 18px', textAlign: 'left' }}
+                style={{ minHeight: 84, padding: '15px 18px', textAlign: 'left' }}
               >
                 <Mail size={19} />
                 <div className="cb-action-label">
                   <span>Message me</span>
-                  <ArrowRight size={14} />
+                  <ExternalLink size={14} />
                 </div>
               </button>
             </div>
           </section>
 
-          {/* Screen 3: Work + Tools I Use */}
+          {/* Manifesto Mini Band */}
+          <section className="cb-manifesto-band" style={{ padding: '44px 0' }}>
+            <div className="cb-crosshair-circle" style={{ minHeight: 190 }}>
+              <div className="cb-crosshair-ring" style={{ width: 170, height: 170 }} aria-hidden="true" />
+              <div className="cb-manifesto-text" style={{ fontSize: '2.1rem' }}>
+                CODE WITH CARE
+                <span className="cb-manifesto-plus" style={{ fontSize: '1.4rem', margin: '6px 0' }}>+</span>
+                CUT WITH RHYTHM
+              </div>
+            </div>
+          </section>
+
+          {/* Screen 3: Selected Work with Pixel Emblems */}
           <section id="mob-work" style={{ display: 'grid', gap: 14, scrollMarginTop: 64 }}>
             <h2 className="cb-section-heading" style={{ fontSize: '2.2rem', marginBottom: 0 }}>
               SELECTED <span>WORK</span>
@@ -228,9 +239,9 @@ export default function MobileVersion({
                   role="button"
                   tabIndex={0}
                 >
-                  <div className="cb-work-emblem-box" style={{ height: 138 }}>
+                  <div className="cb-work-emblem-box" style={{ height: 146 }}>
                     <span className="cb-work-cat-tag">{project.category}</span>
-                    <WorkEmblem type={project.emblem} />
+                    <PixelProjectEmblem type={project.emblem} />
                   </div>
 
                   <div>
@@ -240,17 +251,15 @@ export default function MobileVersion({
                     <p className="cb-work-summary">{project.summary}</p>
                   </div>
 
-                  <div className="cb-work-foot">
-                    <span>{project.liveNote}</span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      Inspect <ArrowRight size={13} />
-                    </span>
-                  </div>
+                  <span className="cb-work-wide-pill">
+                    {project.visibility === 'Private Repo' ? 'Private repository' : 'View code'}
+                  </span>
                 </article>
               ))}
             </div>
           </section>
 
+          {/* Tools I Use */}
           <section id="mob-tools" style={{ display: 'grid', gap: 16, scrollMarginTop: 64 }}>
             <h2 className="cb-section-heading" style={{ fontSize: '2.2rem', marginBottom: 0 }}>
               TOOLS I <span>USE</span>
@@ -278,14 +287,14 @@ export default function MobileVersion({
           {/* Resume & Certificates */}
           <section id="mob-resume" style={{ display: 'grid', gap: 12, scrollMarginTop: 64 }}>
             <h2 className="cb-section-heading" style={{ fontSize: '2.2rem', marginBottom: 4 }}>
-              RESUME &amp; <span>CERTS</span>
+              RESUME
             </h2>
 
             {data.journey.map((item, idx) => (
               <div className="cb-resume-row" key={idx}>
-                <span className="cb-period">
-                  {item.period} • {item.type}
-                </span>
+                <div>
+                  <span className="cb-bento-pill-year">{item.period}</span>
+                </div>
                 <h3 style={{ fontSize: '0.96rem', fontWeight: 700 }}>{item.title}</h3>
                 <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
                   {item.org}
@@ -298,10 +307,11 @@ export default function MobileVersion({
               <div className="cb-resume-row" key={cert.id}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                   <div>
-                    <span className="cb-period">
-                      {cert.issuer} • {cert.date}
-                    </span>
+                    <span className="cb-bento-pill-year">{cert.date}</span>
                     <h3 style={{ fontSize: '0.96rem', fontWeight: 700 }}>{cert.title}</h3>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
+                      {cert.issuer}
+                    </div>
                   </div>
                   <Award size={16} style={{ color: 'var(--blue)', flexShrink: 0 }} />
                 </div>
@@ -325,6 +335,27 @@ export default function MobileVersion({
             ))}
           </section>
 
+          {/* Dark "FROM SHOOT TO SCREEN" */}
+          <section className="cb-shoot-band" style={{ borderRadius: 18, padding: '24px 16px' }}>
+            <h2 className="cb-section-heading" style={{ color: '#ffffff', fontSize: '1.9rem', marginBottom: 14 }}>
+              FROM SHOOT TO SCREEN
+            </h2>
+            <div className="cb-nle-grid">
+              <div className="cb-nle-col">
+                <div className="cb-nle-head">Shoot</div>
+                <div className="cb-nle-clip">Event footage &amp; B-roll</div>
+              </div>
+              <div className="cb-nle-col">
+                <div className="cb-nle-head">Cut</div>
+                <div className="cb-nle-clip">Reels &amp; aftermovies</div>
+              </div>
+              <div className="cb-nle-col">
+                <div className="cb-nle-head">Deliver</div>
+                <div className="cb-nle-clip">Community edits</div>
+              </div>
+            </div>
+          </section>
+
           {/* Screen 4: Cobalt Blue LET'S WORK TOGETHER + Formspree */}
           <section id="mob-contact" style={{ scrollMarginTop: 64 }}>
             <div
@@ -338,7 +369,7 @@ export default function MobileVersion({
                   TOGETHER
                 </h2>
                 <p className="cb-contact-lead" style={{ fontSize: '0.86rem' }}>
-                  Tell me what you&apos;re building or filming. I&apos;m open to internships, hackathon teams, and video editing collaborations.
+                  Tell me what you&apos;re building or filming. I&apos;m open to internships, hackathon teams, and professional video editing collaborations.
                 </p>
               </div>
 
